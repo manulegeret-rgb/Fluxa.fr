@@ -769,10 +769,10 @@ const Index = () => {
               <div style={{ display: "flex", gap: 10 }}>
                 {[
                   { href: "https://www.instagram.com/fluxa.fr", icon: <Instagram size={14} color="hsl(215,20%,55%)" /> },
-                  { href: "https://www.facebook.com/fluxa.fr", icon: <Facebook size={14} color="hsl(215,20%,55%)" /> },
+                  { href: "https://www.facebook.com/profile.php?id=61592734316392", icon: <Facebook size={14} color="hsl(215,20%,55%)" /> },
                   { href: "https://www.linkedin.com/company/fluxa-fr/", icon: <Linkedin size={14} color="hsl(215,20%,55%)" /> },
                 ].map(s => (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener" className="si" style={{ width: 32, height: 32, borderRadius: 8, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 32, height: 32, borderRadius: 8, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
                 ))}
               </div>
             </div>
@@ -830,10 +830,10 @@ const Index = () => {
               <div style={{ display: "flex", gap: 12 }}>
                 {[
                   { href: "https://www.instagram.com/fluxa.fr", icon: <Instagram size={16} color="hsl(215,20%,55%)" /> },
-                  { href: "https://www.facebook.com/fluxa.fr", icon: <Facebook size={16} color="hsl(215,20%,55%)" /> },
+                  { href: "https://www.facebook.com/profile.php?id=61592734316392", icon: <Facebook size={16} color="hsl(215,20%,55%)" /> },
                   { href: "https://www.linkedin.com/company/fluxa-fr/", icon: <Linkedin size={16} color="hsl(215,20%,55%)" /> },
                 ].map(s => (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener" className="si" style={{ width: 38, height: 38, borderRadius: 10, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 38, height: 38, borderRadius: 10, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
                 ))}
               </div>
             </div>

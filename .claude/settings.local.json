@@ -9,7 +9,8 @@
       "Bash(ls:*)",
       "Bash(npm run *)",
       "PowerShell(npm run dev)",
-      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; npm run dev)"
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\nodejs\"; npm run dev)",
+      "Bash(curl -sk --max-time 30 \"https://fluxa.fr\" > /c/Users/UTILIS~1/AppData/Local/Temp/fluxa_raw.html 2>&1 && echo \"saved OK\")"
     ],
     "deny": [],
     "ask": []
