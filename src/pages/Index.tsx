@@ -8,6 +8,7 @@ import fluxaLogo from "@/assets/logo-transparent.webp";
 import { HeroOdyssey } from "@/components/HeroOdyssey";
 import { Reveal, RevealGroup } from "@/components/Reveal";
 import { ARTICLES } from "@/data/articles";
+import { REVIEWS, REVIEW_AVG, REVIEW_COUNT } from "@/data/reviews";
 
 // Articles mis en avant sur la home (fort intérêt SEO / questions clients fréquentes).
 // Maillage interne : la home (page la plus autoritaire) transmet du jus au blog.
@@ -28,20 +29,11 @@ const INTER: React.CSSProperties = { fontFamily: "'Inter', sans-serif" };
 const GOOGLE_PROFILE_URL = "https://www.google.com/maps/place/Fluxa/@45.5524291,5.5847614,10z/data=!4m10!1m2!2m1!1sfluxa!3m6!1s0x478ba95c0df596d3:0x7d10839b260563b4!8m2!3d45.5582633!4d5.8996624!15sCgVmbHV4YZIBEHdlYnNpdGVfZGVzaWduZXLgAQA!16s%2Fg%2F11nqwt4dbd";
 const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ05b1DVypi0cRtGMFJpuDEH0";
 
-// Avis clients affichés sur la home.
-// Pour en ajouter un : copier-coller le texte + prénom/nom depuis Google, ajouter une entrée ci-dessous.
-const REVIEWS = [
-  {
-    name: "Hanaë Ferroud-Plattet",
-    rating: 5,
-    date: "Juillet 2026",
-    text: "Je recommande, c'est très professionnel. À l'écoute des demandes, réalisation rapide et efficace encore merci !!",
-  },
-];
-
-// Note moyenne affichée (mise à jour manuelle quand tu ajoutes des avis).
-const REVIEW_AVG = 5.0;
-const REVIEW_COUNT = REVIEWS.length;
+// Avis clients : REVIEWS, REVIEW_AVG et REVIEW_COUNT proviennent de la source
+// unique de vérité src/data/reviews.ts (importée ci-dessus). Le MÊME fichier
+// alimente le Schema.org Review/AggregateRating de index.html via
+// `npm run gen-reviews`. Pour ajouter un avis : éditer reviews.ts puis lancer
+// la commande — l'affichage ET les étoiles Google restent synchronisés.
 
 const FAQ_DATA = [
   { q: "Combien coûte un site web ?", a: "Notre formule de base est à 890 € pour un site jusqu'à 5 pages, avec hébergement et domaine inclus la première année. Des options sont disponibles pour personnaliser selon vos besoins." },
