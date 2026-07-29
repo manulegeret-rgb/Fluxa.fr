@@ -1,0 +1,14 @@
+Page,Requete principale,Position,Impressions,CTR,Action recommandee,Priorite
+https://fluxa.fr/creation-site-internet-aix-les-bains,creation site internet aix-les-bains,29.7,108,0%,"Position 30 = page 3, invisible. Renforcer contenu local (quartiers, quartier, temoignage Aix), obtenir backlinks locaux + citations GBP, mailler depuis la home",Urgent
+https://fluxa.fr/creation-site-internet-la-motte-servolex,creation de sites internet la motte-servolex,11.1,28,0%,"Position 11 = bas de page 1. Push vers top 5 : enrichir contenu, FAQ locale, lien interne depuis home et page Aix",Urgent
+https://fluxa.fr/,fluxa (marque),6.9,658,3.8%,"Requete de marque en pos 6.9 alors qu'on devrait etre #1. Verifier cannibalisation www vs non-www, forcer redirect 301, demander indexation",Urgent
+https://fluxa.fr/,fluxa scrabble,10.8,49,0%,"Impressions parasites (jeu de societe homonyme). Aucune action - trafic non qualifie, ignorer",Nice-to-have
+https://www.fluxa.fr/,fluxa,7.9,11,0%,"DUPLICATION www/non-www : Google voit 2 versions du site. Mettre une redirection 301 www -> non-www (ou inverse) + canonical",Urgent
+https://fluxa.fr/articles/comment-utiliser-n8n-pour-debuter-guide-complet-2025,n8n guide complet,11.0,37,2.7%,"Pos 11, hors sujet metier (n8n = outil auto). Bon pour notoriete mais trafic non converti. Ajouter CTA soft + maillage",Important
+https://fluxa.fr/articles/comment-automatiser-sa-facturation-guide-complet-2025,systeme automatise de gestion des factures,17.8,5,0%,"Pos 18, peu d'impressions. Enrichir + FAQ pour viser top 10 sur requetes facturation",Important
+https://fluxa.fr/articles/seo-local-artisan-comment-apparaitre-dans-google-maps,seo local artisan,6.0,4,0%,"Deja pos 6 mais tres peu d'impressions. Optimiser title/H1 sur requetes a volume + maillage interne",Important
+https://fluxa.fr/creation-site-vitrine-plombier,site vitrine plombier,,0,0%,"0 impression : page probablement non/mal indexee. Verifier indexation GSC, ajouter contenu unique, backlink",Important
+https://fluxa.fr/creation-site-vitrine-electricien,site vitrine electricien,,0,0%,"0 impression : idem. Verifier indexation, differencier le contenu des autres pages metier",Important
+https://fluxa.fr/creation-site-vitrine-paysagiste,site vitrine paysagiste,,0,0%,"0 impression : idem. Verifier indexation, contenu unique",Important
+https://fluxa.fr/creation-site-vitrine-artisan-chambery,site vitrine artisan chambery,,0,0%,"0 impression sur la plus grosse ville cible (Chambery). Priorite contenu + backlinks locaux Chambery",Urgent
+https://fluxa.fr/prix-site-vitrine-2026,prix site vitrine,,0,0%,"0 impression alors que 'prix' = forte intention d'achat. Verifier indexation + viser requetes prix/tarif/cout",Important

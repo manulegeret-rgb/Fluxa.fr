@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.fluxa.fr" }],
+      "destination": "https://fluxa.fr/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/creation-site-vitrine-artisan-chambery", "destination": "/creation-site-vitrine-artisan-chambery/index.html" },
     { "source": "/creation-site-vitrine-plombier", "destination": "/creation-site-vitrine-plombier/index.html" },
