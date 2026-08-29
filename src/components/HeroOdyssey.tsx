@@ -70,7 +70,7 @@ export const HeroOdyssey: React.FC<HeroOdysseyProps> = ({ onCta, onPricing }) =>
 
       {/* Content — aligné à gauche */}
       <div style={{ position: "relative", zIndex: 10, minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 1200, margin: "0 auto", padding: "clamp(110px,15vw,170px) clamp(20px,5vw,40px) 70px", width: "100%" }}>
-        <motion.div variants={container} initial="hidden" animate={controls} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left", maxWidth: 1000 }}>
+        <motion.div variants={container} initial="hidden" animate={controls} style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 1000, margin: "0 auto", width: "100%" }}>
 
           {/* Badge */}
           <motion.div variants={item}>
@@ -93,13 +93,13 @@ export const HeroOdyssey: React.FC<HeroOdysseyProps> = ({ onCta, onPricing }) =>
           </motion.h1>
 
           {/* Description */}
-          <motion.p variants={item} style={{ ...INTER, fontSize: "clamp(16px,1.4vw,19px)", lineHeight: 1.75, color: "hsl(215,20%,62%)", maxWidth: 600, margin: "0 0 38px" }}>
+          <motion.p variants={item} style={{ ...INTER, fontSize: "clamp(16px,1.4vw,19px)", lineHeight: 1.75, color: "hsl(215,20%,62%)", maxWidth: 620, margin: "0 auto 38px" }}>
             Artisan, indépendant ou petite structure.&nbsp;
             <span style={{ color: "hsl(210,40%,88%)", fontWeight: 500 }}>Fluxa conçoit votre site</span> rapide, soigné et bien référencé — vous restez concentré sur votre métier.
           </motion.p>
 
           {/* CTAs — pilules */}
-          <motion.div variants={item} style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          <motion.div variants={item} style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
             <button onClick={onCta} className="hero-cta-primary">
               <span>Demander un devis gratuit</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -108,7 +108,7 @@ export const HeroOdyssey: React.FC<HeroOdysseyProps> = ({ onCta, onPricing }) =>
           </motion.div>
 
           {/* Preuve inline */}
-          <motion.div variants={item} style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 34, flexWrap: "wrap" }}>
+          <motion.div variants={item} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 18, marginTop: 34, flexWrap: "wrap" }}>
             <span style={{ display: "inline-flex", gap: 2 }}><Star /><Star /><Star /><Star /><Star /></span>
             <span style={{ ...INTER, fontSize: 14, color: "hsl(215,20%,62%)" }}><b style={{ color: "#fff", fontWeight: 600 }}>5,0</b> sur Google</span>
             <span style={{ width: 1, height: 20, background: "hsl(217,32%,18%)" }} />
