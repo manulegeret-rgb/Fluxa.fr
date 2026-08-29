@@ -68,9 +68,9 @@ export const HeroOdyssey: React.FC<HeroOdysseyProps> = ({ onCta, onPricing }) =>
         style={{ position: "absolute", top: "2%", right: "10%", width: "clamp(280px,38vw,500px)", height: "clamp(280px,38vw,500px)", borderRadius: "50%", background: "radial-gradient(circle at 70% 40%, hsl(263,80%,66%,.18) 0%, transparent 70%)", filter: "blur(84px)", zIndex: 1, pointerEvents: "none" }}
       />
 
-      {/* Content — aligné à gauche */}
-      <div style={{ position: "relative", zIndex: 10, minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 1200, margin: "0 auto", padding: "clamp(110px,15vw,170px) clamp(20px,5vw,40px) 70px", width: "100%" }}>
-        <motion.div variants={container} initial="hidden" animate={controls} style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 1000, margin: "0 auto", width: "100%" }}>
+      {/* Content — pleine largeur, centré */}
+      <div style={{ position: "relative", zIndex: 10, minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", maxWidth: 1500, margin: "0 auto", padding: "clamp(110px,15vw,170px) clamp(20px,5vw,48px) 70px", width: "100%" }}>
+        <motion.div variants={container} initial="hidden" animate={controls} style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: "100%" }}>
 
           {/* Badge */}
           <motion.div variants={item}>
@@ -81,7 +81,7 @@ export const HeroOdyssey: React.FC<HeroOdysseyProps> = ({ onCta, onPricing }) =>
           </motion.div>
 
           {/* Title — fixe, keyword-rich, mots surlignés */}
-          <motion.h1 variants={item} style={{ ...SORA, fontSize: "clamp(44px,7vw,88px)", fontWeight: 800, lineHeight: 1.04, letterSpacing: "-0.04em", color: "#fff", margin: "0 0 26px" }}>
+          <motion.h1 variants={item} style={{ ...SORA, fontSize: "clamp(46px,9.5vw,132px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.045em", color: "#fff", margin: "0 0 26px" }}>
             <span aria-label="Site internet professionnel pour artisans et TPE, livré clé en main" role="text">
               <span aria-hidden="true">
                 Votre site{" "}
