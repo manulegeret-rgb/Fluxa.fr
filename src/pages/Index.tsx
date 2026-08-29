@@ -56,7 +56,7 @@ function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
   return (
     <div style={{ display: "inline-flex", gap: 2 }} aria-label={`${rating} sur 5 étoiles`}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width={size} height={size} viewBox="0 0 24 24" fill={i < rating ? "hsl(43,96%,56%)" : "hsl(217,32%,18%)"} stroke="none">
+        <svg key={i} width={size} height={size} viewBox="0 0 24 24" fill={i < rating ? "hsl(43,96%,56%)" : "#2f284e"} stroke="none">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
       ))}
@@ -66,7 +66,7 @@ function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
 
 function FaqItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boolean; onToggle: () => void }) {
   return (
-    <div style={{ borderRadius: 14, border: `1px solid ${isOpen ? "hsl(217,91%,60%,.35)" : "hsl(217,32%,14%)"}`, background: "hsl(217,33%,8%)", overflow: "hidden", transition: "border-color 0.3s" }}>
+    <div style={{ borderRadius: 14, border: `1px solid ${isOpen ? "hsl(217,91%,60%,.35)" : "#241f42"}`, background: "#131029", overflow: "hidden", transition: "border-color 0.3s" }}>
       <button onClick={onToggle} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, textAlign: "left", padding: "20px 22px", border: "none", cursor: "pointer", background: "transparent", ...INTER, fontSize: 15, fontWeight: 600, color: "hsl(210,40%,96%)" }}>
         <span>{q}</span>
         <ChevronDown size={18} style={{ flexShrink: 0, transition: "transform 0.3s", transform: isOpen ? "rotate(180deg)" : "rotate(0)", color: "hsl(217,91%,64%)" }} />
@@ -110,34 +110,6 @@ const Index = () => {
     const onMouseMove = (e: MouseEvent) => setSpot({ x: e.clientX, y: e.clientY });
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMouseMove);
-  }, []);
-
-  const PHRASES = ["livré clé en main", "qui vous trouve des clients", "sans prise de tête"];
-  const [typingText, setTypingText] = useState("");
-  useEffect(() => {
-    let rafId: number;
-    let phraseIdx = 0, charIdx = 0, deleting = false, pauseUntil = 0, lastTime = 0;
-    const CHAR = 80, DEL = 35, PAUSE_FULL = 3000, PAUSE_EMPTY = 300;
-    const tick = (now: number) => {
-      const phrase = PHRASES[phraseIdx];
-      if (now < pauseUntil) { rafId = requestAnimationFrame(tick); return; }
-      if (!lastTime) lastTime = now;
-      if (now - lastTime >= (deleting ? DEL : CHAR)) {
-        lastTime = now;
-        if (!deleting) {
-          charIdx = Math.min(charIdx + 1, phrase.length);
-          setTypingText(phrase.slice(0, charIdx));
-          if (charIdx === phrase.length) { pauseUntil = now + PAUSE_FULL; deleting = true; }
-        } else {
-          charIdx = Math.max(charIdx - 1, 0);
-          setTypingText(phrase.slice(0, charIdx));
-          if (charIdx === 0) { deleting = false; phraseIdx = (phraseIdx + 1) % PHRASES.length; pauseUntil = now + PAUSE_EMPTY; }
-        }
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
   }, []);
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -227,7 +199,7 @@ const Index = () => {
   ];
 
   return (
-    <div style={{ minHeight: "100vh", background: "#030812", color: "hsl(210,40%,98%)" }}>
+    <div style={{ minHeight: "100vh", background: "#070512", color: "hsl(210,40%,98%)" }}>
       <SEOHead />
 
       <style>{`
@@ -241,8 +213,8 @@ const Index = () => {
         .nl span.nl-bar{position:absolute;bottom:0;left:0;width:100%;height:2px;background:hsl(217,91%,60%);border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.4,0,.2,1)}
         .nl:hover span.nl-bar{transform:scaleX(1)}
         .opt:hover{border-color:hsl(217,91%,60%,0.25)!important;background:hsl(217,91%,60%,0.04)!important}
-        .gc:hover{transform:translateY(-4px)}
-        .sc:hover{transform:translateY(-4px)}
+        .gc:hover{transform:translateY(-8px);border-color:hsl(217,91%,60%,.4)!important;box-shadow:0 24px 50px -24px hsl(217,91%,60%,.4)}
+        .sc:hover{transform:translateY(-8px);border-color:hsl(217,91%,60%,.4)!important;box-shadow:0 24px 50px -24px hsl(217,91%,60%,.4)}
         .si:hover{border-color:hsl(217,91%,60%,.3)!important;background:hsl(217,91%,60%,.15)!important}
         input:focus,textarea:focus,select:focus{border-color:hsl(217,91%,60%,.5)!important;box-shadow:0 0 0 2px hsl(217,91%,60%,.12)!important;outline:none}
         .bp:hover{transform:translateY(-3px);box-shadow:0 20px 50px -12px hsl(217,91%,60%,.65)!important}
@@ -279,7 +251,7 @@ const Index = () => {
       `}</style>
 
       {/* HEADER */}
-      <header style={{ position: "fixed", inset: "0 0 auto 0", zIndex: 1000, transition: "all 0.4s cubic-bezier(.4,0,.2,1)", height: 80, background: scrolled ? "hsla(222,84%,3.5%,.88)" : "transparent", backdropFilter: scrolled ? "blur(20px) saturate(1.4)" : "none", borderBottom: `1px solid ${scrolled ? "hsl(217,32%,14%)" : "transparent"}` }}>
+      <header style={{ position: "fixed", inset: "0 0 auto 0", zIndex: 1000, transition: "all 0.4s cubic-bezier(.4,0,.2,1)", height: 80, background: scrolled ? "rgba(7,5,18,.85)" : "transparent", backdropFilter: scrolled ? "blur(20px) saturate(1.4)" : "none", borderBottom: `1px solid ${scrolled ? "#241f42" : "transparent"}` }}>
         <div style={{ position: "absolute", top: 0, left: 0, height: 1, width: "100%", transformOrigin: "left", transform: `scaleX(${scrollProgress})`, background: "linear-gradient(90deg,hsl(217,91%,60%),hsl(263,90%,74%))", transition: "transform .1s linear" }} />
         {/* ── MOBILE HEADER ── hamburger gauche | logo centré | spacer droite */}
         <div className="header-mobile" style={{ width: "100%", height: 80, padding: "0 16px", alignItems: "center", justifyContent: "space-between" }}>
@@ -290,7 +262,7 @@ const Index = () => {
             <SheetContent side="right" className="w-[85vw] max-w-sm">
               <nav style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 56 }}>
                 {NAV.map((item, i) => (
-                  <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} style={{ padding: "12px 0", ...INTER, fontSize: 16, borderBottom: "1px solid hsl(217,32%,16%)", color: "hsl(210,40%,96%)", textDecoration: "none", opacity: menuOpen ? 1 : 0, transform: menuOpen ? "translateX(0)" : "translateX(20px)", transition: `opacity .3s ease ${i * 0.06 + 0.1}s, transform .3s ease ${i * 0.06 + 0.1}s` }}>{item.label}</a>
+                  <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} style={{ padding: "12px 0", ...INTER, fontSize: 16, borderBottom: "1px solid #2a2348", color: "hsl(210,40%,96%)", textDecoration: "none", opacity: menuOpen ? 1 : 0, transform: menuOpen ? "translateX(0)" : "translateX(20px)", transition: `opacity .3s ease ${i * 0.06 + 0.1}s, transform .3s ease ${i * 0.06 + 0.1}s` }}>{item.label}</a>
                 ))}
                 <a href="#contact-form" onClick={() => setMenuOpen(false)} style={{ marginTop: 16, display: "flex", justifyContent: "center", padding: 14, borderRadius: 12, background: "linear-gradient(135deg,hsl(217,91%,58%),hsl(217,77%,44%))", color: "#fff", ...INTER, fontWeight: 600, textDecoration: "none" }}>Nous contacter</a>
               </nav>
@@ -327,17 +299,16 @@ const Index = () => {
 
       {/* HERO */}
       <HeroOdyssey
-        typingText={typingText}
         onCta={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "start" })}
         onPricing={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}
       />
 
             {/* TRUST STRIP */}
-      <div style={{ background: "#030812", borderTop: "1px solid hsl(217,32%,10%)", padding: "clamp(20px,4vw,52px) 20px" }}>
+      <div style={{ background: "#070512", borderTop: "1px solid #1c1738", padding: "clamp(20px,4vw,52px) 20px" }}>
         <RevealGroup stagger={0.15} delay={0} style={{ maxWidth: 900, margin: "0 auto", display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "nowrap", gap: 0 }}>
           {[{ value: "890€", label: "Tout compris" }, { value: "2–3 sem.", label: "Livraison" }, { value: "100%", label: "Propriété" }].map((stat, i) => (
             <div key={stat.label} style={{ display: "flex", alignItems: "center", flex: 1 }}>
-              {i > 0 && <div style={{ width: 1, height: 32, background: "hsl(217,32%,12%)", flexShrink: 0 }} />}
+              {i > 0 && <div style={{ width: 1, height: 32, background: "#221c40", flexShrink: 0 }} />}
               <div style={{ textAlign: "center", flex: 1, padding: "0 8px" }}>
                 <div style={{ ...SORA, fontSize: "clamp(18px,4vw,36px)", fontWeight: 700, color: "hsl(210,40%,98%)", letterSpacing: "-0.03em", lineHeight: 1 }}>{stat.value}</div>
                 <div style={{ ...INTER, fontSize: "clamp(10px,2.2vw,12px)", fontWeight: 500, color: "hsl(215,20%,42%)", marginTop: 6, letterSpacing: "0.04em" }}>{stat.label}</div>
@@ -348,8 +319,8 @@ const Index = () => {
       </div>
 
       {/* MÉTHODE */}
-      <section id="methode" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 40% at 50% 80%,hsl(217,50%,6%) 0%,#030812 70%)", pointerEvents: "none" }} />
+      <section id="methode" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 40% at 50% 80%,hsl(217,50%,6%) 0%,#070512 70%)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1200, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 80 }}>
             <SectionBadge label="Notre méthode" />
@@ -364,7 +335,7 @@ const Index = () => {
               { num: "04", color: "hsl(43,96%,56%)", icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="hsl(43,96%,56%)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" /></svg>, title: "Mise en ligne", text: "Votre site est en ligne, avec domaine et hébergement configurés. Vous êtes visible." },
             ].map((step, i) => (
               <Reveal key={step.num} delay={i * 0.1} y={20} className="method-card">
-              <div className="sc" style={{ height: "100%", position: "relative", padding: "36px 28px", borderRadius: 20, border: "1px solid hsl(217,32%,14%)", background: "linear-gradient(180deg,hsl(217,40%,7%) 0%,hsl(222,84%,4.9%) 100%)", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div className="sc" style={{ height: "100%", position: "relative", padding: "36px 28px", borderRadius: 20, border: "1px solid #241f42", background: "linear-gradient(180deg,#131029 0%,#0c0a1e 100%)", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
                 <div style={{ width: 66, height: 56, borderRadius: 12, background: `${step.color}1a`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
                   <span style={{ ...SORA, fontSize: 40, fontWeight: 700, color: step.color }}>{step.num}</span>
                 </div>
@@ -392,8 +363,8 @@ const Index = () => {
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 50% at 50% 20%,hsl(217,50%,7%) 0%,#030812 70%)", pointerEvents: "none" }} />
+      <section id="pricing" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 50% at 50% 20%,hsl(217,50%,7%) 0%,#070512 70%)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1200, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 64 }}>
             <SectionBadge label="Tarifs" />
@@ -404,8 +375,8 @@ const Index = () => {
           </Reveal>
 
           {/* Comparatif */}
-          <Reveal delay={0.15} style={{ maxWidth: 720, margin: "0 auto 64px", borderRadius: 18, overflow: "hidden", border: "1px solid hsl(217,32%,14%)" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", textAlign: "center", borderBottom: "1px solid hsl(217,32%,14%)" }}>
+          <Reveal delay={0.15} style={{ maxWidth: 720, margin: "0 auto 64px", borderRadius: 18, overflow: "hidden", border: "1px solid #241f42" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", textAlign: "center", borderBottom: "1px solid #241f42" }}>
               <div style={{ padding: "16px 8px", ...INTER, fontSize: 13, fontWeight: 600, color: "hsl(215,20%,45%)" }}>Agence web</div>
               <div style={{ padding: "16px 8px", ...INTER, fontSize: 13, fontWeight: 600, color: "hsl(217,91%,68%)", background: "hsl(217,91%,60%,.08)", borderLeft: "1px solid hsl(217,91%,60%,.15)", borderRight: "1px solid hsl(217,91%,60%,.15)" }}>Fluxa</div>
               <div style={{ padding: "16px 8px", ...INTER, fontSize: 13, fontWeight: 600, color: "hsl(215,20%,45%)" }}>Freelance</div>
@@ -428,7 +399,7 @@ const Index = () => {
 
           {/* Grid prix */}
           <Reveal delay={0.2} style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 32, alignItems: "start" }}>
-            <div style={{ position: "relative", borderRadius: 24, padding: "40px 36px", border: "1px solid hsl(217,91%,60%,.3)", background: "linear-gradient(180deg,hsl(217,33%,9%) 0%,hsl(222,84%,4.9%) 100%)", boxShadow: "0 40px 90px -40px hsl(217,91%,60%,.3)" }}>
+            <div style={{ position: "relative", borderRadius: 24, padding: "40px 36px", border: "1px solid hsl(217,91%,60%,.3)", background: "linear-gradient(180deg,#16112a 0%,#0c0a1e 100%)", boxShadow: "0 40px 90px -40px hsl(217,91%,60%,.3)" }}>
               <div style={{ position: "absolute", top: 0, left: 24, right: 24, height: 2, borderRadius: "0 0 2px 2px", background: "linear-gradient(90deg,hsl(217,91%,60%),hsl(263,90%,74%))" }} />
               <div style={{ ...INTER, fontSize: 11, fontWeight: 600, letterSpacing: "0.15em", textTransform: "uppercase" as const, color: "hsl(217,91%,60%)", marginBottom: 12 }}>Formule Site Web</div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 6 }}>
@@ -444,7 +415,7 @@ const Index = () => {
                   </div>
                 ))}
               </div>
-              <a href="#contact-form" className="bp" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", padding: 16, borderRadius: 14, ...INTER, fontSize: 15, fontWeight: 600, textDecoration: "none", color: "#fff", background: "linear-gradient(135deg,hsl(217,91%,58%),hsl(217,77%,44%))", boxShadow: "0 14px 36px -10px hsl(217,91%,60%,.5)", transition: "all .25s ease" }}>
+              <a href="#contact-form" className="bp" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", padding: 16, borderRadius: 999, ...INTER, fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none", color: "#fff", background: "linear-gradient(100deg,hsl(217,91%,52%),hsl(217,91%,60%),hsl(217,91%,68%))", boxShadow: "0 14px 36px -10px hsl(217,91%,60%,.5)", transition: "all .25s ease" }}>
                 Démarrer mon projet <ArrowRight size={16} />
               </a>
             </div>
@@ -461,7 +432,7 @@ const Index = () => {
                 { label: "Rédaction SEO", price: "+250€", desc: "Textes pro optimisés Google (2 000 mots)" },
                 { label: "Multilingue", price: "+250€/langue", desc: "Anglais, espagnol ou autre" },
               ].map(opt => (
-                <div key={opt.label} className="opt" style={{ borderRadius: 14, padding: "16px 18px", border: "1px solid hsl(217,32%,14%)", background: "hsl(217,33%,8%)" }}>
+                <div key={opt.label} className="opt" style={{ borderRadius: 14, padding: "16px 18px", border: "1px solid #241f42", background: "#131029" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 3 }}>
                     <span style={{ ...INTER, fontSize: 14, fontWeight: 600, color: "hsl(210,40%,92%)" }}>{opt.label}</span>
                     <span style={{ ...SORA, fontSize: 14, fontWeight: 700, color: "hsl(217,91%,66%)" }}>{opt.price}</span>
@@ -492,8 +463,8 @@ const Index = () => {
       </section>
 
       {/* POURQUOI FLUXA */}
-      <section id="pourquoi" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 50% at 30% 50%,hsl(217,50%,6%) 0%,#030812 70%)", pointerEvents: "none" }} />
+      <section id="pourquoi" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 50% at 30% 50%,hsl(217,50%,6%) 0%,#070512 70%)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1200, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 72 }}>
             <SectionBadge label="Nos garanties" />
@@ -508,7 +479,7 @@ const Index = () => {
               { color: "hsl(217,91%,66%)", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="hsl(217,91%,66%)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" /></svg>, title: "Support dédié", text: "Un interlocuteur unique, disponible et réactif. Pas de ticket, pas de robot." },
             ].map((g, i) => (
               <Reveal key={g.title} delay={i * 0.1} y={20}>
-                <div className="gc" style={{ height: "100%", padding: "32px 24px", borderRadius: 20, border: "1px solid hsl(217,32%,14%)", background: "linear-gradient(180deg,hsl(217,40%,7%) 0%,hsl(222,84%,4.9%) 100%)", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <div className="gc" style={{ height: "100%", padding: "32px 24px", borderRadius: 20, border: "1px solid #241f42", background: "linear-gradient(180deg,#131029 0%,#0c0a1e 100%)", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
                   <div style={{ width: 52, height: 52, borderRadius: 14, background: `${g.color}1a`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 18 }}>{g.icon}</div>
                   <h3 style={{ ...SORA, fontSize: 17, fontWeight: 600, color: "hsl(210,40%,98%)", margin: "0 0 8px" }}>{g.title}</h3>
                   <p style={{ ...INTER, fontSize: 13, color: "hsl(215,20%,50%)", lineHeight: 1.6, margin: 0 }}>{g.text}</p>
@@ -520,7 +491,7 @@ const Index = () => {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+      <section id="contact" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
         <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 700, height: 700, borderRadius: "50%", background: "hsl(217,91%,60%,.06)", filter: "blur(120px)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 56, alignItems: "start" }}>
@@ -549,19 +520,19 @@ const Index = () => {
             </Reveal>
 
             <Reveal delay={0.15} y={24}>
-            <div id="contact-form" style={{ borderRadius: 20, border: "1px solid hsl(217,32%,16%)", background: "hsl(217,33%,7%)", backdropFilter: "blur(12px)", padding: 32, scrollMarginTop: 160 }}>
+            <div id="contact-form" style={{ borderRadius: 20, border: "1px solid #2a2348", background: "#110d24", backdropFilter: "blur(12px)", padding: 32, scrollMarginTop: 160 }}>
               <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                   {[{ name: "name", label: "Nom", type: "text", placeholder: "Jean Dupont" }, { name: "email", label: "Email", type: "email", placeholder: "jean@exemple.fr" }].map(field => (
                     <div key={field.name}>
                       <label style={{ display: "block", marginBottom: 7, ...INTER, fontSize: 13, fontWeight: 500, color: "hsl(210,40%,88%)" }}>{field.label}</label>
-                      <input name={field.name} type={field.type} required placeholder={field.placeholder} style={{ width: "100%", borderRadius: 11, border: "1px solid hsl(217,32%,16%)", background: "hsl(217,33%,10%)", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const }} />
+                      <input name={field.name} type={field.type} required placeholder={field.placeholder} style={{ width: "100%", borderRadius: 11, border: "1px solid #2a2348", background: "#1a1638", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const }} />
                     </div>
                   ))}
                 </div>
                 <div>
                   <label style={{ display: "block", marginBottom: 7, ...INTER, fontSize: 13, fontWeight: 500, color: "hsl(210,40%,88%)" }}>Type de site souhaité</label>
-                  <select name="need" required defaultValue="" style={{ width: "100%", borderRadius: 11, border: "1px solid hsl(217,32%,16%)", background: "hsl(217,33%,10%)", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const, cursor: "pointer" }}>
+                  <select name="need" required defaultValue="" style={{ width: "100%", borderRadius: 11, border: "1px solid #2a2348", background: "#1a1638", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const, cursor: "pointer" }}>
                     <option value="" disabled>Sélectionner</option>
                     <option>Site web simple (890€)</option>
                     <option>Site avec galerie photo</option>
@@ -572,7 +543,7 @@ const Index = () => {
                 </div>
                 <div>
                   <label style={{ display: "block", marginBottom: 7, ...INTER, fontSize: 13, fontWeight: 500, color: "hsl(210,40%,88%)" }}>Votre message</label>
-                  <textarea name="message" rows={4} placeholder="Décrivez votre projet : votre activité, vos besoins, vos attentes…" style={{ width: "100%", borderRadius: 11, border: "1px solid hsl(217,32%,16%)", background: "hsl(217,33%,10%)", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const, resize: "none" }} />
+                  <textarea name="message" rows={4} placeholder="Décrivez votre projet : votre activité, vos besoins, vos attentes…" style={{ width: "100%", borderRadius: 11, border: "1px solid #2a2348", background: "#1a1638", color: "hsl(210,40%,96%)", padding: "13px 15px", ...INTER, fontSize: 14, outline: "none", transition: "all .2s", boxSizing: "border-box" as const, resize: "none" }} />
                 </div>
                 {/* Consentement RGPD */}
                 <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
@@ -583,7 +554,7 @@ const Index = () => {
                   </span>
                 </label>
                 {sendError && <p style={{ ...INTER, fontSize: 13, color: "hsl(0,90%,65%)", margin: 0 }}>Erreur d'envoi. Réessayez ou écrivez-nous directement.</p>}
-                <button type="submit" className="bp" disabled={sending} style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: 16, borderRadius: 14, border: "none", ...INTER, fontSize: 15, fontWeight: 600, color: "#fff", background: "linear-gradient(135deg,hsl(217,91%,58%),hsl(217,77%,44%))", boxShadow: "0 12px 32px -10px hsl(217,91%,60%,.5)", cursor: sending ? "not-allowed" : "pointer", overflow: "hidden", transition: "all .25s ease", opacity: sending ? 0.7 : 1 }}>
+                <button type="submit" className="bp" disabled={sending} style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: 16, borderRadius: 999, border: "none", ...INTER, fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#fff", background: "linear-gradient(100deg,hsl(217,91%,52%),hsl(217,91%,60%),hsl(217,91%,68%))", boxShadow: "0 12px 32px -10px hsl(217,91%,60%,.5)", cursor: sending ? "not-allowed" : "pointer", overflow: "hidden", transition: "all .25s ease", opacity: sending ? 0.7 : 1 }}>
                   {sending ? "Envoi en cours…" : "Envoyer ma demande"} <Send size={16} />
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,transparent,hsla(0,0%,100%,.1),transparent)", animation: "shimmer 3s ease-in-out infinite", pointerEvents: "none" }} />
                 </button>
@@ -593,7 +564,7 @@ const Index = () => {
                     { icon: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="hsl(43,96%,56%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>, label: "Livraison rapide" },
                     { icon: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="hsl(217,91%,64%)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>, label: "SEO optimisé" },
                   ].map(tag => (
-                    <span key={tag.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, ...INTER, fontSize: 11, color: "hsl(215,20%,60%)", border: "1px solid hsl(217,32%,16%)", borderRadius: 999, padding: "5px 12px" }}>
+                    <span key={tag.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, ...INTER, fontSize: 11, color: "hsl(215,20%,60%)", border: "1px solid #2a2348", borderRadius: 999, padding: "5px 12px" }}>
                       {tag.icon} {tag.label}
                     </span>
                   ))}
@@ -606,8 +577,8 @@ const Index = () => {
       </section>
 
       {/* AVIS CLIENTS */}
-      <section id="avis" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 45% at 50% 30%,hsl(43,50%,6%) 0%,#030812 70%)", pointerEvents: "none" }} />
+      <section id="avis" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 45% at 50% 30%,hsl(43,50%,6%) 0%,#070512 70%)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1000, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 24 }}>
             <SectionBadge label="Avis clients" color="hsl(43,96%,56%)" />
@@ -637,7 +608,7 @@ const Index = () => {
           <div style={{ display: "grid", gridTemplateColumns: REVIEWS.length === 1 ? "minmax(0,560px)" : "repeat(auto-fit,minmax(280px,1fr))", gap: 24, justifyContent: "center", marginBottom: 48 }}>
             {REVIEWS.map((review, i) => (
               <Reveal key={review.name} delay={i * 0.1} y={20}>
-                <div className="gc" style={{ height: "100%", display: "flex", flexDirection: "column", padding: "32px 30px", borderRadius: 20, border: "1px solid hsl(217,32%,14%)", background: "linear-gradient(180deg,hsl(217,40%,7%) 0%,hsl(222,84%,4.9%) 100%)", transition: "all .3s ease" }}>
+                <div className="gc" style={{ height: "100%", display: "flex", flexDirection: "column", padding: "32px 30px", borderRadius: 20, border: "1px solid #241f42", background: "linear-gradient(180deg,#131029 0%,#0c0a1e 100%)", transition: "all .3s ease" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
                     <Stars rating={review.rating} />
                     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 0 0-9.82 6.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
@@ -658,7 +629,7 @@ const Index = () => {
           {/* Boutons Google */}
           <Reveal delay={0.15}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="bs" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 26px", borderRadius: 999, border: "1px solid hsl(217,32%,18%)", background: "hsl(217,91%,60%,.06)", ...INTER, fontSize: 15, fontWeight: 600, color: "hsl(210,40%,94%)", textDecoration: "none", transition: "all .2s ease" }}>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="bs" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 26px", borderRadius: 999, border: "1px solid #2f284e", background: "hsl(217,91%,60%,.06)", ...INTER, fontSize: 15, fontWeight: 600, color: "hsl(210,40%,94%)", textDecoration: "none", transition: "all .2s ease" }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 0 0-9.82 6.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
                 Voir nos avis sur Google
               </a>
@@ -671,7 +642,7 @@ const Index = () => {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section-mobile-pad" style={{ position: "relative", background: "linear-gradient(180deg,#030812,hsl(217,40%,6%),#030812)", padding: "100px 40px", scrollMarginTop: 80 }}>
+      <section id="faq" className="section-mobile-pad" style={{ position: "relative", background: "linear-gradient(180deg,#070512,hsl(217,40%,6%),#070512)", padding: "100px 40px", scrollMarginTop: 80 }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 52 }}>
             <SectionBadge label="FAQ" />
@@ -694,8 +665,8 @@ const Index = () => {
       </section>
 
       {/* BLOG / DERNIERS ARTICLES */}
-      <section id="blog" className="section-mobile-pad" style={{ position: "relative", background: "#030812", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 45% at 50% 20%,hsl(217,50%,6%) 0%,#030812 70%)", pointerEvents: "none" }} />
+      <section id="blog" className="section-mobile-pad" style={{ position: "relative", background: "#070512", padding: "120px 40px", overflow: "hidden", scrollMarginTop: 80 }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 45% at 50% 20%,hsl(217,50%,6%) 0%,#070512 70%)", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto" }}>
           <Reveal style={{ textAlign: "center", marginBottom: 56 }}>
             <SectionBadge label="Conseils & Ressources" />
@@ -705,7 +676,7 @@ const Index = () => {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24 }}>
             {HOME_ARTICLES.map((article, i) => (
               <Reveal key={article.slug} delay={i * 0.1} y={20}>
-                <Link to={`/articles/${article.slug}`} className="gc" style={{ height: "100%", display: "flex", flexDirection: "column", padding: "28px 26px", borderRadius: 20, border: "1px solid hsl(217,32%,14%)", background: "linear-gradient(180deg,hsl(217,40%,7%) 0%,hsl(222,84%,4.9%) 100%)", textDecoration: "none", transition: "all .3s ease" }}>
+                <Link to={`/articles/${article.slug}`} className="gc" style={{ height: "100%", display: "flex", flexDirection: "column", padding: "28px 26px", borderRadius: 20, border: "1px solid #241f42", background: "linear-gradient(180deg,#131029 0%,#0c0a1e 100%)", textDecoration: "none", transition: "all .3s ease" }}>
                   <span style={{ display: "inline-block", alignSelf: "flex-start", ...INTER, fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "hsl(217,91%,66%)", background: "hsl(217,91%,60%,.1)", borderRadius: 999, padding: "5px 12px", marginBottom: 16 }}>{article.categoryName}</span>
                   <h3 style={{ ...SORA, fontSize: 18, fontWeight: 600, color: "hsl(210,40%,98%)", margin: "0 0 10px", letterSpacing: "-0.01em", lineHeight: 1.3 }}>{article.title}</h3>
                   <p style={{ ...INTER, fontSize: 13, color: "hsl(215,20%,50%)", lineHeight: 1.6, margin: "0 0 20px", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }}>{article.excerpt}</p>
@@ -719,7 +690,7 @@ const Index = () => {
           </div>
           <Reveal delay={0.2}>
             <div style={{ textAlign: "center", marginTop: 48 }}>
-              <Link to="/articles" className="bs" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 28px", borderRadius: 999, border: "1px solid hsl(217,32%,18%)", background: "hsl(217,91%,60%,.06)", ...INTER, fontSize: 15, fontWeight: 600, color: "hsl(210,40%,94%)", textDecoration: "none", transition: "all .2s ease" }}>
+              <Link to="/articles" className="bs" style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 28px", borderRadius: 999, border: "1px solid #2f284e", background: "hsl(217,91%,60%,.06)", ...INTER, fontSize: 15, fontWeight: 600, color: "hsl(210,40%,94%)", textDecoration: "none", transition: "all .2s ease" }}>
                 Voir tous les articles <ArrowRight size={16} />
               </Link>
             </div>
@@ -728,7 +699,7 @@ const Index = () => {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ background: "#020710", borderTop: "1px solid hsl(217,32%,10%)" }}>
+      <footer style={{ background: "#050310", borderTop: "1px solid #1c1738" }}>
 
         {/* ── MOBILE FOOTER ── */}
         <div className="md:hidden" style={{ padding: "28px 20px 20px" }}>
@@ -764,13 +735,13 @@ const Index = () => {
                   { href: "https://www.facebook.com/profile.php?id=61592734316392", icon: <Facebook size={14} color="hsl(215,20%,55%)" /> },
                   { href: "https://www.linkedin.com/company/fluxa-fr/", icon: <Linkedin size={14} color="hsl(215,20%,55%)" /> },
                 ].map(s => (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 32, height: 32, borderRadius: 8, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 32, height: 32, borderRadius: 8, background: "hsl(217,91%,60%,.08)", border: "1px solid #241f42", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
                 ))}
               </div>
             </div>
           </div>
           {/* Bas */}
-          <div style={{ borderTop: "1px solid hsl(217,32%,10%)", paddingTop: 16, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+          <div style={{ borderTop: "1px solid #1c1738", paddingTop: 16, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <p style={{ ...INTER, fontSize: 11, color: "hsl(215,20%,28%)", margin: 0 }}>© 2026 Fluxa. Tous droits réservés.</p>
             <div style={{ display: "flex", gap: 16 }}>
               <a href="/mentions-legales" style={{ ...INTER, fontSize: 11, color: "hsl(215,20%,28%)", textDecoration: "none" }}>Mentions légales</a>
@@ -825,12 +796,12 @@ const Index = () => {
                   { href: "https://www.facebook.com/profile.php?id=61592734316392", icon: <Facebook size={16} color="hsl(215,20%,55%)" /> },
                   { href: "https://www.linkedin.com/company/fluxa-fr/", icon: <Linkedin size={16} color="hsl(215,20%,55%)" /> },
                 ].map(s => (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 38, height: 38, borderRadius: 10, background: "hsl(217,91%,60%,.08)", border: "1px solid hsl(217,32%,14%)", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="si" style={{ width: 38, height: 38, borderRadius: 10, background: "hsl(217,91%,60%,.08)", border: "1px solid #241f42", display: "flex", alignItems: "center", justifyContent: "center" }}>{s.icon}</a>
                 ))}
               </div>
             </div>
           </div>
-          <div style={{ borderTop: "1px solid hsl(217,32%,10%)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ borderTop: "1px solid #1c1738", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <p style={{ ...INTER, fontSize: 12, color: "hsl(215,20%,32%)", margin: 0 }}>© 2026 Fluxa. Tous droits réservés.</p>
             <div style={{ display: "flex", gap: 20 }}>
               <a href="/mentions-legales" style={{ ...INTER, fontSize: 12, color: "hsl(215,20%,32%)", textDecoration: "none" }}>Mentions légales</a>
