@@ -112,6 +112,20 @@ const Index = () => {
     return () => window.removeEventListener("mousemove", onMouseMove);
   }, []);
 
+  // Spotlight cartes : pose --mx/--my sur la carte .sc/.gc survolée (listener délégué unique).
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const onMove = (e: MouseEvent) => {
+      const card = (e.target as HTMLElement)?.closest<HTMLElement>(".sc, .gc");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("mousemove", onMove, { passive: true });
+    return () => document.removeEventListener("mousemove", onMove);
+  }, []);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
