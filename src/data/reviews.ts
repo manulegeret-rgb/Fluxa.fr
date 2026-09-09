@@ -33,6 +33,13 @@ export interface Review {
 
 export const REVIEWS: Review[] = [
   {
+    name: "Caflow",
+    rating: 5,
+    date: "Septembre 2026",
+    isoDate: "2026-09-09",
+    text: "Très satisfait de la collaboration avec Fluxa. Emmanuel a géré la création de notre site de A à Z. Dès le début, il a bien compris l'univers de Caflow et nos attentes. Les maquettes étaient déjà très réussies, et le résultat final est clair, pro et met vraiment en valeur nos machines à café portables. Il a été à l'écoute, de bon conseil et toujours réactif. Le suivi a été sérieux et humain, à notre rythme. On recommande sans hésitation.",
+  },
+  {
     name: "Hanaë Ferroud-Plattet",
     rating: 5,
     date: "Juillet 2026",
