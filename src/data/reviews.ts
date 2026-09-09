@@ -44,7 +44,7 @@ export const REVIEWS: Review[] = [
     rating: 5,
     date: "Juillet 2026",
     isoDate: "2026-07-14",
-    text: "Je recommande, c'est très professionnel. À l'écoute des demandes, réalisation rapide et efficace encore merci !!",
+    text: "Je recommande, c'est très professionnel. À l'écoute des demandes, réalisation rapide et efficace encore merci !! 😊 ✌️",
   },
 ];
 
