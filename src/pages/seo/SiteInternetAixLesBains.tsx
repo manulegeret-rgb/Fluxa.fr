@@ -1,16 +1,22 @@
 import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
+import SeoFaq from "@/components/SeoFaq";
+import SeoFooter from "@/components/SeoFooter";
+import { applySeoHead } from "@/lib/seoHead";
+import { cityFaq } from "@/data/seoFaq";
 
 export default function SiteInternetAixLesBains() {
   useEffect(() => {
-    document.title = "Création site internet Aix-les-Bains : Fluxa, dès 890€";
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", "Fluxa crée votre site internet professionnel à Aix-les-Bains : artisan, commerçant ou indépendant. Responsive, SEO local, hébergement inclus, livré en 2-3 semaines dès 890€.");
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://fluxa.fr/creation-site-internet-aix-les-bains";
+    const cleanupHead = applySeoHead({
+      title: "Agence web Aix-les-Bains : création site internet dès 890€",
+      description: "Agence web à Aix-les-Bains : création de site internet pour artisans, commerçants et TPE. Site pro, pas cher et clé en main dès 890€, SEO local inclus.",
+      canonicalPath: "/creation-site-internet-aix-les-bains",
+      breadcrumb: [
+        { name: "Accueil", url: "/" },
+        { name: "Création site internet Aix-les-Bains", url: "/creation-site-internet-aix-les-bains" },
+      ],
+    });
 
     const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet Aix-les-Bains", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "areaServed": [
       { "@type": "City", "name": "Aix-les-Bains" },
@@ -21,7 +27,7 @@ export default function SiteInternetAixLesBains() {
       { "@type": "AdministrativeArea", "name": "Savoie" }
     ], "description": "Création de sites internet professionnels pour artisans, commerçants et indépendants à Aix-les-Bains et autour du lac du Bourget.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
     const s = document.createElement("script"); s.type = "application/ld+json"; s.setAttribute("data-seo-page", "true"); s.text = JSON.stringify(ld); document.head.appendChild(s);
-    return () => document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove());
+    return () => { cleanupHead(); document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove()); };
   }, []);
 
   return (
@@ -70,6 +76,16 @@ export default function SiteInternetAixLesBains() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Agence web locale + budget */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl font-bold mb-4">Agence web à Aix-les-Bains : un site pro sans exploser votre budget</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Vous cherchez une <strong className="text-foreground">agence web à Aix-les-Bains</strong> sans y laisser des milliers d'euros ? C'est exactement notre créneau. Là où une agence classique facture un site 2 000 à 5 000€, Fluxa propose la <strong className="text-foreground">création de site web à Aix-les-Bains</strong> à un prix fixe et transparent de 890€ tout compris. Pas de devis à rallonge ni de surprise : vous savez dès le départ ce que vous payez. C'est le <strong className="text-foreground">site internet pas cher à Aix</strong> qui reste pourtant 100% professionnel — design sur mesure, responsive mobile, SEO local inclus, hébergement et domaine offerts la première année. Idéal pour un artisan, un commerçant ou un indépendant qui veut une vitrine sérieuse sans investir comme une grande entreprise.
+          </p>
         </div>
       </section>
 
@@ -134,12 +150,35 @@ export default function SiteInternetAixLesBains() {
             Depuis Cognin, nous intervenons pour les professionnels d'Aix-les-Bains et des communes voisines. Que vous soyez au centre-ville, au bord du lac ou dans les zones d'activité, votre site est optimisé pour votre secteur.
           </p>
           <div className="flex flex-wrap gap-2">
-            {["Aix-les-Bains", "Grésy-sur-Aix", "Le Bourget-du-Lac", "Drumettaz-Clarafond", "Mouxy", "Tresserve", "Brison-Saint-Innocent", "Savoie"].map(v => (
-              <span key={v} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary">{v}</span>
-            ))}
+            {[
+              { v: "Aix-les-Bains" },
+              { v: "Le Bourget-du-Lac", href: "/creation-site-internet-le-bourget-du-lac" },
+              { v: "Chambéry", href: "/creation-site-vitrine-artisan-chambery" },
+              { v: "La Motte-Servolex", href: "/creation-site-internet-la-motte-servolex" },
+              { v: "Grésy-sur-Aix" },
+              { v: "Drumettaz-Clarafond" },
+              { v: "Mouxy" },
+              { v: "Tresserve" },
+              { v: "Brison-Saint-Innocent" },
+              { v: "Savoie" },
+            ].map(({ v, href }) =>
+              href ? (
+                <a key={v} href={href} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">{v}</a>
+              ) : (
+                <span key={v} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary">{v}</span>
+              )
+            )}
           </div>
+          <p className="text-sm text-muted-foreground mt-6">
+            Spécialisé par métier :{" "}
+            <a href="/creation-site-vitrine-plombier" className="text-primary hover:underline">site internet plombier</a>,{" "}
+            <a href="/creation-site-vitrine-electricien" className="text-primary hover:underline">électricien</a>,{" "}
+            <a href="/creation-site-vitrine-paysagiste" className="text-primary hover:underline">paysagiste</a>.
+          </p>
         </div>
       </section>
+
+      <SeoFaq items={cityFaq("Aix-les-Bains")} />
 
       <RelatedArticles
         slugs={[
@@ -165,6 +204,8 @@ export default function SiteInternetAixLesBains() {
           </div>
         </div>
       </section>
+
+      <SeoFooter />
     </div>
   );
 }

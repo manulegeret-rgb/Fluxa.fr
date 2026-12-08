@@ -1,16 +1,22 @@
 import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
+import SeoFaq from "@/components/SeoFaq";
+import SeoFooter from "@/components/SeoFooter";
+import { applySeoHead } from "@/lib/seoHead";
+import { cityFaq } from "@/data/seoFaq";
 
 export default function SiteVitrineArtisanChambery() {
   useEffect(() => {
-    document.title = "Création site internet artisan Chambéry & Savoie : Fluxa, dès 890€";
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", "Fluxa crée votre site internet professionnel à Chambéry et en Savoie. Artisan, TPE ou indépendant : site responsive, SEO local, hébergement inclus, livré en 2-3 semaines dès 890€.");
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://fluxa.fr/creation-site-vitrine-artisan-chambery";
+    const cleanupHead = applySeoHead({
+      title: "Création site internet artisan Chambéry & Savoie : Fluxa, dès 890€",
+      description: "Fluxa crée votre site internet professionnel à Chambéry et en Savoie. Artisan, TPE ou indépendant : site responsive, SEO local, hébergement inclus, livré en 2-3 semaines dès 890€.",
+      canonicalPath: "/creation-site-vitrine-artisan-chambery",
+      breadcrumb: [
+        { name: "Accueil", url: "/" },
+        { name: "Création site internet Chambéry", url: "/creation-site-vitrine-artisan-chambery" },
+      ],
+    });
 
     const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet artisan Chambéry", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "areaServed": [
       { "@type": "City", "name": "Chambéry" },
@@ -24,7 +30,7 @@ export default function SiteVitrineArtisanChambery() {
       { "@type": "AdministrativeArea", "name": "Savoie" }
     ], "description": "Création de sites internet professionnels pour artisans à Chambéry, dans l'agglomération et en Savoie.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
     const s = document.createElement("script"); s.type = "application/ld+json"; s.setAttribute("data-seo-page", "true"); s.text = JSON.stringify(ld); document.head.appendChild(s);
-    return () => document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove());
+    return () => { cleanupHead(); document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove()); };
   }, []);
 
   return (
@@ -156,6 +162,8 @@ export default function SiteVitrineArtisanChambery() {
         </div>
       </section>
 
+      <SeoFaq items={cityFaq("Chambéry")} />
+
       {/* CTA final */}
       <RelatedArticles
         slugs={[
@@ -180,6 +188,8 @@ export default function SiteVitrineArtisanChambery() {
           </div>
         </div>
       </section>
+
+      <SeoFooter />
     </div>
   );
 }

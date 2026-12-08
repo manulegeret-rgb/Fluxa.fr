@@ -24,6 +24,7 @@ import SiteVitrinePaysagiste from "./pages/seo/SiteVitrinePaysagiste";
 import PrixSiteVitrine from "./pages/seo/PrixSiteVitrine";
 import SiteInternetAixLesBains from "./pages/seo/SiteInternetAixLesBains";
 import SiteInternetLaMotteServolex from "./pages/seo/SiteInternetLaMotteServolex";
+import SiteInternetLeBourgetDuLac from "./pages/seo/SiteInternetLeBourgetDuLac";
 
 const queryClient = new QueryClient();
 
@@ -111,6 +112,7 @@ const AppInner = () => {
     location.pathname === "/creation-site-vitrine-paysagiste" ||
     location.pathname === "/creation-site-internet-aix-les-bains" ||
     location.pathname === "/creation-site-internet-la-motte-servolex" ||
+    location.pathname === "/creation-site-internet-le-bourget-du-lac" ||
     location.pathname === "/prix-site-vitrine-2026";
 
   return (
@@ -142,6 +144,7 @@ const AppInner = () => {
         <Route path="/creation-site-vitrine-paysagiste" element={<SiteVitrinePaysagiste />} />
         <Route path="/creation-site-internet-aix-les-bains" element={<SiteInternetAixLesBains />} />
         <Route path="/creation-site-internet-la-motte-servolex" element={<SiteInternetLaMotteServolex />} />
+        <Route path="/creation-site-internet-le-bourget-du-lac" element={<SiteInternetLeBourgetDuLac />} />
         <Route path="/prix-site-vitrine-2026" element={<PrixSiteVitrine />} />
 
         {/* Catch-all 404 route */}
