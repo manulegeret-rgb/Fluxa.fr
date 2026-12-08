@@ -34,10 +34,6 @@ export default function SEOHead() {
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     );
     ensureMeta("theme-color", "#0f172a");
-    ensureMeta(
-      "keywords",
-      "création site internet, site internet professionnel, agence web TPE, site internet artisan, site internet clé en main,hébergement inclus, SEO optimisé, site internet artisan, création site internet, devis site internet"
-    );
 
     // === CANONICAL ===
     let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
