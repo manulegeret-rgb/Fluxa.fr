@@ -54,6 +54,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
+  <!-- Consent Mode v2 — déclaré AVANT gtag. Tout refusé par défaut ; le bandeau cookies met à jour. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied'
+    });
+    // Rétablit le choix déjà fait par l'utilisateur (avant le chargement de GA).
+    try {
+      if (localStorage.getItem('fluxa-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+
   <!-- Google Analytics (GA4) - chargement différé après interactivité -->
   <script>
     window.addEventListener('load', function() {
@@ -62,8 +86,6 @@
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-BRE2ZDN6P4';
       document.head.appendChild(script);
 
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-BRE2ZDN6P4', { 'anonymize_ip': true });
     });
