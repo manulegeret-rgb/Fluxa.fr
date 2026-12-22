@@ -27,21 +27,16 @@ export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       output: {
-        // Entrées JS/CSS SANS hash : noms stables (index.js / index.css) pour que
-        // le HTML pré-rendu en local pointe toujours vers le bon fichier, même si
-        // le build Vercel (Linux) diffère du build local (Windows). Sinon le hash
-        // changeait d'un environnement à l'autre → CSS/JS 404 → page sans style.
-        entryFileNames: `assets/[name].js`,
-        chunkFileNames: `assets/[name].js`,
+        // Hashes pour le cache busting (assets servis en immutable 1 an).
+        // Le HTML pré-rendu en local fige des liens vers un hash de build local
+        // (Windows) qui diffère du build Vercel (Linux) ; c'est le script
+        // postbuild `scripts/fix-prerendered-assets.mjs` (lancé après vite build,
+        // côté Vercel) qui réécrit ces liens vers les hashs réellement produits.
         assetFileNames: (assetInfo) => {
           const info = assetInfo.name.split('.');
           const ext = info[info.length - 1];
           if (/png|jpe?g|svg|gif|tiff|bmp|ico|webp/i.test(ext)) {
             return `assets/images/[name]-[hash][extname]`;
-          }
-          // CSS d'entrée sans hash (nom stable) ; autres assets hashés.
-          if (ext === 'css') {
-            return `assets/[name][extname]`;
           }
           return `assets/[name]-[hash][extname]`;
         },
