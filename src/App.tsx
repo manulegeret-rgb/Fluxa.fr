@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { CookieBanner } from "./components/CookieBanner";
 import Index from "./pages/Index";
@@ -90,6 +90,16 @@ const Header = () => {
   );
 };
 
+// Composants dont le rendu dépend du client (localStorage, notifications) et qui
+// sont retirés du HTML pré-rendu (cf. scripts/prerender.mjs). On ne les monte
+// qu'APRÈS hydratation : ainsi le 1er rendu client == HTML pré-rendu (ils sont
+// absents des deux) → aucun mismatch d'hydratation (React #418/#425).
+const ClientOnly = ({ children }: { children: React.ReactNode }) => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? <>{children}</> : null;
+};
+
 const AppInner = () => {
   const location = useLocation();
 
@@ -116,7 +126,7 @@ const AppInner = () => {
   return (
     <>
       {!hideHeader && <Header />}
-      <CookieBanner />
+      <ClientOnly><CookieBanner /></ClientOnly>
 
       <Routes>
         {/* Routes principales */}
@@ -155,8 +165,10 @@ const AppInner = () => {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
+      <ClientOnly>
+        <Toaster />
+        <Sonner />
+      </ClientOnly>
       <BrowserRouter>
         <AppInner />
       </BrowserRouter>
