@@ -80,7 +80,63 @@ function postProcess(html) {
     "</head>",
     '<style>[style*="opacity:0"],[style*="opacity: 0"]{opacity:1 !important}</style></head>'
   );
+  // 3) Retire les composants NON déterministes dont l'état dépend du client
+  //    (CookieBanner selon localStorage, Toaster/Sonner vides). Figés visibles
+  //    par Puppeteer, ils provoquaient un mismatch d'hydratation (React #418/#425)
+  //    puisque leur premier rendu client est vide. On les enlève du HTML statique :
+  //    React les (re)monte proprement côté client, sans mismatch.
+  html = stripNonDeterministic(html);
   return html;
+}
+
+// Enlève, par équilibrage de balises, les <div>/<section> de 1er niveau dans #root
+// qui correspondent au bandeau cookies (z-[200]) et aux toasters (role=region /
+// aria-label Notifications). Robuste aux <div> imbriqués (compte ouvrants/fermants).
+function stripNonDeterministic(html) {
+  const markers = [
+    /<div class="fixed bottom-0 left-0 right-0 z-\[200\]/, // CookieBanner
+    /<div role="region" aria-label="Notifications/,        // Toaster (shadcn)
+    /<section aria-label="Notifications/,                   // Sonner
+  ];
+  for (const marker of markers) {
+    let out = "";
+    let rest = html;
+    for (;;) {
+      const m = rest.match(marker);
+      if (!m) { out += rest; break; }
+      out += rest.slice(0, m.index);
+      const tag = m[0].startsWith("<section") ? "section" : "div";
+      rest = removeBalanced(rest.slice(m.index), tag);
+    }
+    html = out;
+  }
+  return html;
+}
+
+// À partir d'une chaîne commençant par <tag ...>, retourne la chaîne privée de
+// cet élément complet (jusqu'à son </tag> équilibré).
+function removeBalanced(s, tag) {
+  const open = new RegExp(`<${tag}(\\s|>)`, "g");
+  const close = new RegExp(`</${tag}>`, "g");
+  let depth = 0;
+  let i = 0;
+  while (i < s.length) {
+    open.lastIndex = i;
+    close.lastIndex = i;
+    const o = open.exec(s);
+    const c = close.exec(s);
+    if (c && (!o || c.index < o.index)) {
+      depth--;
+      i = c.index + c[0].length;
+      if (depth === 0) return s.slice(i);
+    } else if (o) {
+      depth++;
+      i = o.index + o[0].length;
+    } else {
+      break; // balise non fermée : on laisse tel quel
+    }
+  }
+  return s;
 }
 
 async function main() {
