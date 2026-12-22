@@ -55,7 +55,7 @@ const CONFIG = {
     { title: "Présentation des services et réponse aux demandes de contact", legalBasis: "Intérêt légitime (art. 6.1.f RGPD)" },
     { title: "Fourniture du service commandé (création de site vitrine)", legalBasis: "Exécution du contrat (art. 6.1.b RGPD)" },
     { title: "Facturation & obligations comptables", legalBasis: "Obligation légale (art. 6.1.c RGPD)" },
-    { title: "Statistiques d'audience (si activées)", legalBasis: "Consentement (art. 6.1.a RGPD)" },
+    { title: "Mesure d'audience et suivi des conversions publicitaires (Google Analytics / Google Ads)", legalBasis: "Consentement (art. 6.1.a RGPD)" },
   ],
 
   // Catégories de données traitées
@@ -85,16 +85,39 @@ const CONFIG = {
       location: "UE (France / Allemagne)",
       dpaUrl: "https://www.ionos.fr/terms-gtc/politique-de-confidentialite/",
     },
+    {
+      name: "Google Ireland Ltd.",
+      service: "Google Analytics 4 & Google Ads",
+      purpose: "Mesure d'audience anonymisée et suivi des conversions publicitaires",
+      dataTypes: ["Identifiant pseudonyme", "IP tronquée", "Pages consultées", "Événements de conversion"],
+      location: "UE (Irlande), transfert possible hors UE (USA)",
+      safeguards: "Clauses Contractuelles Types (CCT) 2021 + EU-US Data Privacy Framework",
+      dpaUrl: "https://business.safety.google/privacy/",
+    },
   ] as Processor[],
 
-  // Cookies (site vitrine sans tracking — aucun cookie non essentiel)
+  // Cookies — mesure d'audience et conversions publicitaires, soumis au consentement
   cookies: [
     {
-      name: "Aucun cookie de traçage",
+      name: "fluxa-cookie-consent",
       provider: "Fluxa",
-      purpose: "Le site ne dépose aucun cookie publicitaire ou analytique",
+      purpose: "Mémorise votre choix (accepter / refuser) sur le bandeau cookies",
       type: "essential",
-      duration: "N/A",
+      duration: "Permanent (jusqu'à suppression)",
+    },
+    {
+      name: "_ga, _ga_*",
+      provider: "Google Analytics",
+      purpose: "Mesure d'audience anonymisée du site",
+      type: "analytics",
+      duration: "13 mois",
+    },
+    {
+      name: "_gcl_*",
+      provider: "Google Ads",
+      purpose: "Suivi des conversions publicitaires (demandes de devis via le formulaire)",
+      type: "marketing",
+      duration: "90 jours",
     },
   ] as Cookie[],
 
@@ -286,11 +309,20 @@ const PrivacyPolicy: React.FC = () => {
 
       <Section id="cookies" title="8. Cookies">
         <p className="mb-4">
-          Le site <strong>www.fluxa.fr</strong> ne dépose aucun cookie de suivi, publicitaire ou
-          analytique. Aucun outil de mesure d'audience n'est actif. En cas d'activation future de
-          tels outils, la présente politique sera mise à jour et un bandeau de consentement sera
-          affiché conformément aux recommandations de la CNIL.
+          Le site <strong>www.fluxa.fr</strong> utilise Google Analytics 4 (mesure d'audience) et le
+          suivi des conversions Google Ads (comptabilisation des demandes de devis envoyées via le
+          formulaire de contact). Ces cookies ne sont déposés <strong>qu'après votre consentement</strong>.
         </p>
+        <p className="mb-4">
+          Par défaut, aucun cookie de mesure ou de publicité n'est actif : le{" "}
+          <strong>Consent Mode v2</strong> de Google bloque toute mesure tant que vous n'avez pas
+          accepté via le bandeau. Vous pouvez à tout moment modifier votre choix en supprimant les
+          cookies de votre navigateur, ce qui réaffiche le bandeau.
+        </p>
+        <Table
+          headers={["Cookie", "Fournisseur", "Finalité", "Type", "Durée"]}
+          rows={c.cookies.map((k) => [k.name, k.provider, k.purpose, k.type, k.duration])}
+        />
       </Section>
 
       <Section id="droits" title="9. Vos droits (RGPD)">

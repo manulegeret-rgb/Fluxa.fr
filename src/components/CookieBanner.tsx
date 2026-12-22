@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { X } from "lucide-react";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -9,13 +8,25 @@ export function CookieBanner() {
     if (!consent) setVisible(true);
   }, []);
 
+  const updateConsent = (state: "granted" | "denied") => {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    gtag?.("consent", "update", {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state,
+    });
+  };
+
   const accept = () => {
     localStorage.setItem("fluxa-cookie-consent", "accepted");
+    updateConsent("granted");
     setVisible(false);
   };
 
   const decline = () => {
     localStorage.setItem("fluxa-cookie-consent", "declined");
+    updateConsent("denied");
     setVisible(false);
   };
 
@@ -38,18 +49,23 @@ export function CookieBanner() {
       >
         {/* Texte */}
         <p className="text-[13.5px] flex-1 leading-relaxed" style={{ color: "hsl(215,20%,65%)" }}>
-          Ce site n'utilise aucun cookie de suivi ni de publicité. Seul un cookie technique mémorise votre choix ici.{" "}
+          Nous utilisons des cookies de mesure d'audience (Google Analytics) et de suivi des conversions publicitaires (Google Ads). Vous pouvez les accepter ou les refuser.{" "}
           <a href="/politique-confidentialite" className="underline underline-offset-2 hover:text-white transition-colors" style={{ color: "hsl(217,91%,65%)" }}>
             Politique de confidentialité
           </a>
         </p>
 
-        {/* Actions */}
+        {/* Actions — même mise en avant pour les deux choix (recommandation CNIL) */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={decline}
-            className="text-[13px] font-medium transition-colors duration-200 hover:text-white"
-            style={{ color: "hsl(215,20%,50%)" }}
+            className="text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-[1px]"
+            style={{
+              padding: "8px 18px",
+              borderRadius: 9,
+              background: "hsl(217,32%,16%)",
+              border: "1px solid hsl(217,32%,26%)",
+            }}
           >
             Refuser
           </button>
@@ -59,19 +75,11 @@ export function CookieBanner() {
             style={{
               padding: "8px 18px",
               borderRadius: 9,
-              background: "linear-gradient(135deg,hsl(217,91%,60%),hsl(217,77%,46%))",
-              boxShadow: "0 8px 20px -8px hsl(217,91%,60%,0.5)",
+              background: "hsl(217,32%,16%)",
+              border: "1px solid hsl(217,32%,26%)",
             }}
           >
             Accepter
-          </button>
-          <button
-            onClick={decline}
-            aria-label="Fermer"
-            className="transition-colors duration-200 hover:text-white"
-            style={{ color: "hsl(215,20%,40%)" }}
-          >
-            <X className="w-4 h-4" />
           </button>
         </div>
       </div>
