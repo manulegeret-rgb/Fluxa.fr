@@ -1,22 +1,9 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "@/components/PageSEO";
 
 const Merci = () => {
-  const sent = useRef(false);
-
-  // GA4 ne tire pas de page_view sur changement de route SPA : on l'envoie à la main.
-  // Le ref garde contre le double-rendu (StrictMode) → une seule conversion comptée.
-  useEffect(() => {
-    if (sent.current) return;
-    sent.current = true;
-    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-    gtag?.("event", "page_view", {
-      page_location: window.location.href,
-      page_path: "/merci",
-    });
-  }, []);
-
+  // Ne pas envoyer de page_view ici : la mesure améliorée de GA4 le fait déjà au
+  // changement de route. Un envoi manuel compte chaque demande deux fois.
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center px-6 text-center">
       <PageSEO
