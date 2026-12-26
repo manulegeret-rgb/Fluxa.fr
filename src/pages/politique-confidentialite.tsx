@@ -44,9 +44,9 @@ const CONFIG = {
 
   // Hébergement
   hosting: {
-    provider: "IONOS SARL",
-    location: "France (7, place de la Gare, BP 70109, 57201 Sarreguemines Cedex)",
-    address: "7, place de la Gare, BP 70109, 57201 Sarreguemines Cedex",
+    provider: "Vercel Inc.",
+    location: "États-Unis (440 N Barranca Avenue #4133, Covina, CA 91723)",
+    address: "440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis",
   },
 
   // Finalités & bases légales
@@ -77,12 +77,13 @@ const CONFIG = {
   // Sous-traitants
   processors: [
     {
-      name: "IONOS SARL",
+      name: "Vercel Inc.",
       service: "Hébergement web",
       purpose: "Hébergement du site www.fluxa.fr",
       dataTypes: ["Logs techniques", "IP", "URLs"],
-      location: "UE (France / Allemagne)",
-      dpaUrl: "https://www.ionos.fr/terms-gtc/politique-de-confidentialite/",
+      location: "États-Unis, transfert hors UE",
+      safeguards: "Clauses Contractuelles Types (CCT) 2021 + EU-US Data Privacy Framework",
+      dpaUrl: "https://vercel.com/legal/dpa",
     },
     {
       name: "Google Ireland Ltd.",
@@ -126,7 +127,7 @@ const CONFIG = {
 
   // Transferts hors UE
   internationalTransfers:
-    "En cas de recours à des prestataires situés hors de l'Union européenne, des garanties appropriées sont mises en place (Clauses Contractuelles Types 2021 de la Commission européenne et mesures complémentaires si nécessaire).",
+    "Notre hébergeur Vercel est situé aux États-Unis, et Google peut y transférer des données. Ces transferts sont encadrés par des garanties appropriées (EU-US Data Privacy Framework, Clauses Contractuelles Types 2021 de la Commission européenne et mesures complémentaires si nécessaire).",
 
   // Sécurité (résume tes mesures)
   securityMeasures:
@@ -139,7 +140,7 @@ const CONFIG = {
 
   // Date d'effet et mises à jour
   effectiveDate: "17/03/2026",
-  lastUpdateDate: "17/03/2026",
+  lastUpdateDate: "26/12/2026",
 };
 
 const Section: React.FC<{ title: string; id: string; children: React.ReactNode }> = ({

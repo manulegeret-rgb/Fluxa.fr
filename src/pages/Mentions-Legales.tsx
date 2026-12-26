@@ -56,10 +56,10 @@ export default function MentionsLegales() {
             </p>
             <p className="mt-4">
               <strong>Hébergeur :</strong><br />
-              IONOS SARL<br />
-              7, place de la Gare, BP 70109, 57201 Sarreguemines Cedex<br />
-              <a className="text-primary underline" href="https://www.ionos.fr">
-                https://www.ionos.fr
+              Vercel Inc.<br />
+              440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis<br />
+              <a className="text-primary underline" href="https://vercel.com">
+                https://vercel.com
               </a>
             </p>
             <p className="mt-4">
@@ -117,7 +117,13 @@ export default function MentionsLegales() {
               <a className="text-primary underline" href="https://fluxa.fr">
                 https://fluxa.fr
               </a>{" "}
-              ne dépose aucun cookie de suivi, publicitaire ou analytique.
+              utilise des cookies de mesure d'audience (Google Analytics) et de suivi des conversions
+              publicitaires (Google Ads). Ils ne sont déposés qu'avec votre accord, donné dans le bandeau
+              cookies. Le détail figure dans la{" "}
+              <a className="text-primary underline" href="/politique-confidentialite#cookies">
+                politique de confidentialité
+              </a>
+              .
             </p>
           </div>
 
