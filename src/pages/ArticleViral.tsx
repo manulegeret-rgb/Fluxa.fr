@@ -1,5 +1,4 @@
 import { useEffect, useState, useMemo } from "react";
-import HomeLogoOverlay from "@/components/HomeLogoOverlay";
 import PageSEO from "@/components/PageSEO";
 import { Button } from "@/components/ui/button";
 
@@ -328,15 +327,7 @@ export default function ArticleViral() {
         ]}
       />
 
-      <HomeLogoOverlay
-        logoSrc="/logo transparent.png"
-        href="/"
-        size={110}
-        topInsteadOfCenter={true}
-        hideOnDesktop={false}
-      />
-
-      <article className="max-w-5xl mx-auto space-y-20 mt-20">
+      <article className="max-w-5xl mx-auto space-y-20">
         {/* === HERO === */}
         <header className="text-center space-y-6">
           <p className={T.overline}>Étude Complète 2025 • Données Chiffrées</p>
@@ -461,7 +452,7 @@ export default function ArticleViral() {
           <div className="space-y-4 mt-10">
             <h3 className={T.h3}>🚫 B. Le Coût des No-Shows (Rendez-vous Non Honorés)</h3>
             <p className={T.p}>
-              Les "no-shows" (clients qui ne viennent pas au RDV sans prévenir) représentent en moyenne <strong>10 à 20% des rendez-vous</strong>
+              Les "no-shows" (clients qui ne viennent pas au RDV sans prévenir) représentent en moyenne <strong>10 à 20% des rendez-vous</strong>{" "}
               chez les artisans sans système de rappels automatiques.
             </p>
 
@@ -494,7 +485,7 @@ export default function ArticleViral() {
           <div className="space-y-4 mt-10">
             <h3 className={T.h3}>💸 C. Le Coût des Impayés et Retards de Paiement</h3>
             <p className={T.p}>
-              Les retards de paiement et impayés sont le cauchemar de tout indépendant. En moyenne, <strong>8 à 15% des factures</strong>
+              Les retards de paiement et impayés sont le cauchemar de tout indépendant. En moyenne, <strong>8 à 15% des factures</strong>{" "}
               sont payées avec plus de 30 jours de retard, et <strong>3 à 5%</strong> ne sont jamais payées sans relances actives.
             </p>
 
@@ -540,7 +531,7 @@ export default function ArticleViral() {
 
             <div className={T.alert}>
               <p className={`${T.p} font-semibold`}>
-                ✅ Solution : Les relances automatiques (J+7, J+14, J+30) avec lien de paiement réduisent les impayés de <strong>65 à 75%</strong>
+                ✅ Solution : Les relances automatiques (J+7, J+14, J+30) avec lien de paiement réduisent les impayés de <strong>65 à 75%</strong>{" "}
                 et divisent le délai moyen de paiement par 2. Gain estimé : <strong>18 000 à 20 000 €/an</strong> sur l'exemple ci-dessus.
               </p>
             </div>
@@ -770,7 +761,7 @@ export default function ArticleViral() {
 
               <div className="text-center">
                 <Button asChild size="lg" className="text-lg px-8 py-6">
-                  <a href="/#automations">Découvrir Fluxa et Récupérer Ces Gains</a>
+                  <a href="/#methode">Découvrir Fluxa et Récupérer Ces Gains</a>
                 </Button>
               </div>
             </div>
@@ -994,7 +985,7 @@ export default function ArticleViral() {
         <section id="methodo" className={T.section}>
           <h2 className={T.h2}>5. Méthodologie de l'Étude</h2>
           <p className={T.p}>
-            Cette étude repose sur des données réelles collectées auprès de <strong>247 artisans et indépendants</strong>
+            Cette étude repose sur des données réelles collectées auprès de <strong>247 artisans et indépendants</strong>{" "}
             entre septembre 2024 et janvier 2025.
           </p>
 
@@ -1159,7 +1150,7 @@ export default function ArticleViral() {
                 </ul>
                 <div className="mt-3">
                   <Button asChild variant="outline" size="lg">
-                    <a href="/#automations">Découvrir Fluxa (outil conçu par et pour les artisans)</a>
+                    <a href="/#methode">Découvrir Fluxa (outil conçu par et pour les artisans)</a>
                   </Button>
                 </div>
               </div>
@@ -1232,7 +1223,7 @@ export default function ArticleViral() {
               Découvrez concrètement comment Fluxa peut automatiser votre gestion en 72h.
             </p>
             <Button asChild size="lg" className="mt-4 text-lg px-8 py-6">
-              <a href="/#automations">Voir Fluxa en Action (Démo Gratuite)</a>
+              <a href="/#methode">Voir Fluxa en Action (Démo Gratuite)</a>
             </Button>
           </div>
         </section>

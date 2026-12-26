@@ -1,6 +1,6 @@
+import { nbsp } from "@/lib/utils";
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
-import HomeLogoOverlay from "@/components/HomeLogoOverlay";
 import PageSEO from "@/components/PageSEO";
 import { Button } from "@/components/ui/button";
 import { ARTICLES, CATEGORIES } from "@/data/articles";
@@ -66,21 +66,13 @@ export default function ArticlesHub() {
         ]}
       />
 
-      <HomeLogoOverlay
-        logoSrc="/logo transparent.png"
-        href="/"
-        size={110}
-        topInsteadOfCenter={true}
-        hideOnDesktop={false}
-      />
-
-      <div className="max-w-7xl mx-auto mt-20">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <header className="text-center space-y-6 mb-16">
+        <header className="space-y-6 mb-16">
           <h1 className={T.h1}>
             Guides & conseils pour votre site internet
           </h1>
-          <p className={`${T.p} max-w-3xl mx-auto`}>
+          <p className={`${T.p} max-w-3xl`}>
             Découvrez nos guides concrets pour développer votre présence en ligne, améliorer votre visibilité sur Google et attirer plus de clients.
             Articles rédigés par des experts pour artisans, TPE et indépendants.
           </p>
@@ -88,21 +80,21 @@ export default function ArticlesHub() {
 
         {/* Barre de recherche */}
         <div className="mb-12">
-          <div className="relative max-w-2xl mx-auto">
+          <div className="relative max-w-2xl">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <input
               type="text"
               placeholder="Rechercher un article, un sujet..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-xl border border-border bg-card/40 backdrop-blur-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pl-12 pr-4 py-4 rounded-xl border border-border bg-card/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
         </div>
 
         {/* Filtres par catégorie */}
         <div className="mb-12">
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button
               variant={selectedCategory === "all" ? "default" : "outline"}
               onClick={() => setSelectedCategory("all")}
@@ -140,7 +132,7 @@ export default function ArticlesHub() {
           </div>
         ) : (
           <>
-            <p className="text-center text-muted-foreground mb-8">
+            <p className="text-muted-foreground mb-8">
               {filteredArticles.length} article{filteredArticles.length > 1 ? "s" : ""} trouvé{filteredArticles.length > 1 ? "s" : ""}
             </p>
 
@@ -161,7 +153,7 @@ export default function ArticlesHub() {
 
                     {/* Titre */}
                     <h3 className="text-xl font-bold leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                      {article.title}
+                      {nbsp(article.title)}
                     </h3>
 
                     {/* Excerpt */}
@@ -189,9 +181,9 @@ export default function ArticlesHub() {
         )}
 
         {/* CTA Article Viral */}
-        <div className={`${T.card} p-8 mt-16 bg-gradient-to-br from-primary/10 to-primary/5 text-center`}>
+        <div className={`${T.card} p-8 mt-16 `}>
           <h2 className={`${T.h3} mb-4`}>
-            📊 Calculez Vos Pertes Actuelles
+            Calculez Vos Pertes Actuelles
           </h2>
           <p className={T.p}>
             Découvrez comment un site vitrine professionnel peut transformer votre activité et attirer plus de clients.

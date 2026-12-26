@@ -20,22 +20,22 @@ export default function PrixSiteVitrine() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
+        <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             Guide complet · 2026
           </div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-            Prix d'un site internet en 2026 :<br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> combien ça coûte vraiment ?</span>
+            Prix d'un site internet en 2026&nbsp;:<br className="hidden md:block" />
+            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> combien ça coûte vraiment&nbsp;?</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl">
             Agence web, freelance, constructeur de site (Wix, WordPress) — les prix varient de 0€ à 10 000€. On vous explique pourquoi, et ce qui est vraiment inclus dans chaque option.
           </p>
         </div>
       </section>
 
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-8">Comparatif des options en 2026</h2>
 
           {/* Constructeurs */}
@@ -119,7 +119,7 @@ export default function PrixSiteVitrine() {
       </section>
 
       <section className="py-16 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-6">Ce qui influence le prix d'un site internet</h2>
           <div className="space-y-4">
             {[
@@ -138,7 +138,7 @@ export default function PrixSiteVitrine() {
       </section>
 
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-6">Ce que vous obtenez chez Fluxa pour 890€</h2>
           <div className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-6">
             <ul className="grid sm:grid-cols-2 gap-3 text-sm text-muted-foreground">
@@ -172,14 +172,14 @@ export default function PrixSiteVitrine() {
       />
 
       <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
-        <div className="container mx-auto px-6 max-w-2xl text-center">
+        <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Obtenez votre devis gratuit</h2>
           <p className="text-muted-foreground mb-8">Décrivez votre activité et vos besoins — on vous répond sous 48h avec un devis précis, sans engagement.</p>
-          <a href="/#infos" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander mon devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Livraison 2-3 semaines</span>
             <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Réponse sous 48h</span>
             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Sans engagement</span>

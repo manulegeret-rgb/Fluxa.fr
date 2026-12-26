@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
 import SeoFaq from "@/components/SeoFaq";
-import SeoFooter from "@/components/SeoFooter";
 import { applySeoHead } from "@/lib/seoHead";
 import { cityFaq } from "@/data/seoFaq";
 
@@ -33,7 +32,7 @@ export default function SiteInternetLaMotteServolex() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
+        <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             <MapPin className="w-3.5 h-3.5" /> La Motte-Servolex · Chambéry · Savoie
           </div>
@@ -41,10 +40,10 @@ export default function SiteInternetLaMotteServolex() {
             Création de site internet<br className="hidden md:block" />
             <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> à La Motte-Servolex</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-2xl mb-8">
             Artisan, TPE, indépendant ou startup à La Motte-Servolex ? Fluxa crée votre site internet professionnel en 2 à 3 semaines, clé en main, dès 890€ tout compris. Basés à Cognin, juste à côté.
           </p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander un devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
@@ -54,7 +53,7 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* Contexte local */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Un site internet pour les pros de La Motte-Servolex</h2>
           <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
             Avec plus de <strong className="text-foreground">13 000 habitants</strong>, La Motte-Servolex est la 4ᵉ ville de Savoie et l'une des communes les plus dynamiques de l'agglomération chambérienne. Entre son centre, ses quartiers résidentiels et ses zones d'activité voisines de celles de Chambéry, le territoire compte de nombreux artisans, commerçants et petites entreprises.
@@ -80,7 +79,7 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* Agence web locale */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Votre agence web à La Motte-Servolex</h2>
           <p className="text-muted-foreground leading-relaxed">
             Fluxa est l'<strong className="text-foreground">agence web à La Motte-Servolex</strong> qui conçoit des sites pensés pour les pros du territoire. Installés à Cognin, la commune voisine, nous sommes à quelques minutes seulement : un rendez-vous en présentiel est tout à fait possible pour faire connaissance et cadrer votre projet. Nous connaissons bien le tissu local, de l'hypercentre aux entreprises de Savoie Technolac, et nous en tenons compte dans la stratégie de référencement. Que vous soyez artisan, commerçant ou indépendant, notre travail de <strong className="text-foreground">création de sites internet à La Motte-Servolex</strong> vise un objectif clair : vous rendre visible auprès de vos clients de l'agglomération chambérienne, dès 890€ tout compris.
@@ -90,7 +89,7 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* Ce qu'on fait */}
       <section className="py-16 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Comment nous créons votre site</h2>
           <p className="text-muted-foreground mb-10 leading-relaxed">
             Fluxa est basée à Cognin, la commune voisine. On connaît le territoire et on conçoit des sites pensés pour votre métier et votre clientèle locale, pas des modèles standardisés.
@@ -116,7 +115,7 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* Tarif */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Combien coûte un site internet à La Motte-Servolex ?</h2>
           <p className="text-muted-foreground mb-8 leading-relaxed">
             Notre formule est à <strong className="text-foreground">890€ tout compris</strong> : design responsive, jusqu'à 5 pages, formulaire de contact, optimisation SEO local, hébergement et nom de domaine inclus la première année. Paiement en 2 fois sans frais.
@@ -143,7 +142,7 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* Zone géo */}
       <section className="py-12 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-2xl font-bold mb-4">La Motte-Servolex et l'agglomération chambérienne</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Voisins directs depuis Cognin, nous intervenons pour les professionnels de La Motte-Servolex et de tout le bassin chambérien, en présentiel ou à distance selon votre préférence.
@@ -188,22 +187,20 @@ export default function SiteInternetLaMotteServolex() {
 
       {/* CTA final */}
       <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
-        <div className="container mx-auto px-6 max-w-2xl text-center">
+        <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Prêt à être visible à La Motte-Servolex ?</h2>
           <p className="text-muted-foreground mb-8">Contactez-nous pour un devis gratuit et personnalisé. Réponse sous 48h, sans engagement.</p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander mon devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Livraison 2-3 semaines</span>
             <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Devis gratuit sous 48h</span>
             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Sans engagement</span>
           </div>
         </div>
       </section>
-
-      <SeoFooter />
     </div>
   );
 }

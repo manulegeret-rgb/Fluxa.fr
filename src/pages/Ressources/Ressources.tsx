@@ -31,10 +31,10 @@ export default function Ressources() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-background text-foreground pt-10 md:pt-14">
-      <section className="container mx-auto px-6">
+    <main className="min-h-screen bg-background text-foreground py-16 md:py-24">
+      <section className="shell">
         {/* En-tête */}
-        <header className="max-w-3xl mx-auto text-center mb-10">
+        <header className="max-w-3xl mb-10">
           <h1 className="text-3xl md:text-4xl font-bold">Ressources</h1>
           <p className="text-muted-foreground mt-3">
             Conseils et astuces pour développer votre présence en ligne, sans jargon technique.
@@ -63,7 +63,7 @@ export default function Ressources() {
               Votre site s’affiche parfaitement sur mobile, tablette et ordinateur. Un design soigné qui inspire confiance dès le premier regard.
             </p>
             <div className="mt-4">
-              <a href="/#comment-ca-marche" className="text-primary underline underline-offset-4">
+              <a href="/#methode" className="text-primary underline underline-offset-4">
                 Comment ça marche
               </a>
             </div>
@@ -84,8 +84,8 @@ export default function Ressources() {
         </div>
 
         {/* CTA central */}
-        <div className="mt-10 text-center">
-          <a href="/#pricing" className="inline-block rounded-xl border px-5 py-3 hover:shadow">
+        <div className="mt-10">
+          <a href="/#pricing" className="btn btn-solid">
             Demander un devis gratuit · Réponse sous 48h
           </a>
           <p className="text-xs text-muted-foreground mt-2">
@@ -116,8 +116,8 @@ export default function Ressources() {
         </div>
 
         {/* Maillage interne light */}
-        <div className="mt-10 flex flex-col items-center gap-3">
-          <a href="/#comment-ca-marche" className="underline underline-offset-4">Comment ça marche</a>
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          <a href="/#methode" className="underline underline-offset-4">Comment ça marche</a>
           <a href="/#pricing" className="underline underline-offset-4">Découvrir les formules</a>
           <a href="/#faq" className="underline underline-offset-4">Questions fréquentes</a>
         </div>

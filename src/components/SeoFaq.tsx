@@ -36,8 +36,8 @@ export default function SeoFaq({ items }: { items: FaqItem[] }) {
 
   return (
     <section className="py-16 bg-background">
-      <div className="container mx-auto px-6 max-w-3xl">
-        <h2 className="text-3xl font-bold mb-8 text-center">Questions fréquentes</h2>
+      <div className="shell split">
+        <h2 className="text-3xl font-bold mb-8">Questions fréquentes</h2>
         <div className="flex flex-col gap-3">
           {items.map((item, i) => {
             const isOpen = open === i;

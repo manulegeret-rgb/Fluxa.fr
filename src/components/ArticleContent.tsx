@@ -59,7 +59,7 @@ const T = {
   p: "text-base md:text-lg text-muted-foreground leading-relaxed mb-4",
   list: "space-y-3 ml-0 pl-6 mb-6 text-base md:text-lg text-muted-foreground",
   listItem: "leading-relaxed pl-2",
-  alert: "border-l-4 border-primary pl-4 py-3 bg-primary/10 rounded-r mb-6",
+  alert: "border-l-4 border-primary px-4 py-3 bg-primary/10 rounded-r mb-6",
   section: "mb-10",
 };
 

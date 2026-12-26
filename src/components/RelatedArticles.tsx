@@ -1,3 +1,4 @@
+import { nbsp } from "@/lib/utils";
 import { Link } from "react-router-dom";
 import { Clock, ArrowRight } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
@@ -25,7 +26,7 @@ export default function RelatedArticles({
 
   return (
     <section className="py-16 bg-background">
-      <div className="container mx-auto px-6 max-w-4xl">
+      <div className="shell">
         <h2 className="text-2xl md:text-3xl font-bold mb-8">{title}</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {articles.map((article) => (
@@ -38,7 +39,7 @@ export default function RelatedArticles({
                 {article.categoryName}
               </span>
               <h3 className="font-semibold leading-snug mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                {article.title}
+                {nbsp(article.title)}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-4">
                 {article.excerpt}

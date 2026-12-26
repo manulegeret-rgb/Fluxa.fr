@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
 import SeoFaq from "@/components/SeoFaq";
-import SeoFooter from "@/components/SeoFooter";
 import { applySeoHead } from "@/lib/seoHead";
 import { cityFaq } from "@/data/seoFaq";
 
@@ -37,7 +36,7 @@ export default function SiteVitrineArtisanChambery() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
+        <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             <MapPin className="w-3.5 h-3.5" /> Chambéry · Savoie · Cognin
           </div>
@@ -45,10 +44,10 @@ export default function SiteVitrineArtisanChambery() {
             Création de site internet pour artisans<br className="hidden md:block" />
             <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> à Chambéry et en Savoie</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-2xl mb-8">
             Vous êtes artisan, plombier, électricien, paysagiste ou indépendant en Savoie ? Fluxa crée votre site internet professionnel en 2 à 3 semaines, clé en main, dès 890€ tout compris.
           </p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander un devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
@@ -58,7 +57,7 @@ export default function SiteVitrineArtisanChambery() {
 
       {/* Pourquoi un site internet */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Pourquoi un artisan a besoin d'un site internet en 2026 ?</h2>
           <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
             En Savoie comme partout en France, <strong className="text-foreground">85% des clients cherchent un artisan sur Google</strong> avant de décrocher leur téléphone. Si vous n'apparaissez pas en ligne, vous n'existez pas pour eux — peu importe votre réputation locale ou vos années d'expérience.
@@ -84,7 +83,7 @@ export default function SiteVitrineArtisanChambery() {
 
       {/* Ce qu'on fait */}
       <section className="py-16 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Ce que Fluxa crée pour vous</h2>
           <p className="text-muted-foreground mb-10 leading-relaxed">
             Fluxa est une agence web basée à Cognin, à deux pas de Chambéry. Nous sommes spécialisés dans la création de sites internet pour les artisans et TPE de Savoie. Chaque site est pensé pour votre métier, votre zone géographique, et vos clients potentiels.
@@ -110,7 +109,7 @@ export default function SiteVitrineArtisanChambery() {
 
       {/* Tarif */}
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Tarif site internet artisan</h2>
           <p className="text-muted-foreground mb-8 leading-relaxed">
             Notre formule de base est à <strong className="text-foreground">890€ tout compris</strong> : design responsive, jusqu'à 5 pages, formulaire de contact, optimisation SEO, hébergement et nom de domaine inclus la première année. Paiement en 2 fois sans frais disponible.
@@ -137,7 +136,7 @@ export default function SiteVitrineArtisanChambery() {
 
       {/* Zone géo */}
       <section className="py-12 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-2xl font-bold mb-4">Notre zone d'intervention autour de Chambéry</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Basés à Cognin (73160), à cinq minutes du centre de Chambéry, nous connaissons bien le tissu artisanal local. Nous créons des sites internet pour les artisans, commerçants et TPE de tout le bassin chambérien et de la Savoie.
@@ -174,22 +173,20 @@ export default function SiteVitrineArtisanChambery() {
       />
 
       <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
-        <div className="container mx-auto px-6 max-w-2xl text-center">
+        <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Prêt à être visible sur Google ?</h2>
           <p className="text-muted-foreground mb-8">Contactez-nous pour un devis gratuit et personnalisé. Réponse sous 48h, sans engagement.</p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander mon devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> Livraison 2-3 semaines</span>
             <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Devis gratuit sous 48h</span>
             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Sans engagement</span>
           </div>
         </div>
       </section>
-
-      <SeoFooter />
     </div>
   );
 }

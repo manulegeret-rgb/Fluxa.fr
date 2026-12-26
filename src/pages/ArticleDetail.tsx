@@ -1,6 +1,6 @@
+import { nbsp } from "@/lib/utils";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { useEffect } from "react";
-import HomeLogoOverlay from "@/components/HomeLogoOverlay";
 import PageSEO from "@/components/PageSEO";
 import { Button } from "@/components/ui/button";
 import { ARTICLES } from "@/data/articles";
@@ -75,15 +75,7 @@ export default function ArticleDetail() {
         ]}
       />
 
-      <HomeLogoOverlay
-        logoSrc="/logo transparent.png"
-        href="/"
-        size={110}
-        topInsteadOfCenter={true}
-        hideOnDesktop={false}
-      />
-
-      <article className="max-w-4xl mx-auto mt-20">
+      <article className="max-w-4xl mx-auto">
         {/* Breadcrumb */}
         <div className="mb-8">
           <Link
@@ -104,7 +96,7 @@ export default function ArticleDetail() {
 
         {/* Titre */}
         <header className="space-y-6 mb-12">
-          <h1 className={T.h1}>{article.title}</h1>
+          <h1 className={T.h1}>{nbsp(article.title)}</h1>
 
           {/* Meta */}
           <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
@@ -150,7 +142,7 @@ export default function ArticleDetail() {
 
         {/* CTA Fluxa */}
         <div className={`${T.card} p-3 mt-6 bg-gradient-to-br from-primary/10 to-primary/5`}>
-          <h3 className="text-base md:text-lg font-semibold mb-1">🚀 Votre site vitrine professionnel dès 890€</h3>
+          <h3 className="text-base md:text-lg font-semibold mb-1">Votre site vitrine professionnel dès 890€</h3>
           <p className="text-xs text-muted-foreground mb-2">
             Design responsive, SEO optimisé, hébergement inclus. Livré clé en main en 2-3 semaines.
           </p>
@@ -177,7 +169,7 @@ export default function ArticleDetail() {
                     {relatedArticle.categoryName}
                   </span>
                   <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                    {relatedArticle.title}
+                    {nbsp(relatedArticle.title)}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-2">
                     {relatedArticle.excerpt}

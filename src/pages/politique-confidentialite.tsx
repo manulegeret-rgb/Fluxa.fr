@@ -1,5 +1,4 @@
 import React from "react";
-import HomeLogoOverlay from "@/components/HomeLogoOverlay";
 import PageSEO from "@/components/PageSEO";
 
 /**
@@ -189,7 +188,7 @@ const Table: React.FC<{ headers: string[]; rows: string[][] }> = ({ headers, row
 );
 
 const TocLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
-  <a className="text-blue-400 hover:underline" href={href}>
+  <a className="text-primary hover:underline" href={href}>
     {children}
   </a>
 );
@@ -207,15 +206,7 @@ const PrivacyPolicy: React.FC = () => {
         noindex={false}
       />
 
-      <HomeLogoOverlay
-        logoSrc="/logo transparent.png"
-        href="/"
-        size={110}
-        topInsteadOfCenter={true}
-        hideOnDesktop={false}
-      />
-
-      <header className="max-w-3xl mx-auto mb-10 mt-32 text-center">
+      <header className="max-w-3xl mx-auto mb-10">
         <h1 className="text-3xl md:text-4xl font-bold">Politique de confidentialité</h1>
         <p className="text-sm mt-2 opacity-80">
           Date d'effet : {c.effectiveDate} • Dernière mise à jour : {c.lastUpdateDate}

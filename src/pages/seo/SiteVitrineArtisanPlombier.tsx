@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { CheckCircle2, Zap, Shield, Clock, Wrench, ArrowRight } from "lucide-react";
 import RelatedArticles from "@/components/RelatedArticles";
 import SeoFaq from "@/components/SeoFaq";
-import SeoFooter from "@/components/SeoFooter";
 import { applySeoHead } from "@/lib/seoHead";
 import { metierFaq } from "@/data/seoFaq";
 
@@ -32,7 +31,7 @@ export default function SiteVitrineArtisanPlombier() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
+        <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             <Wrench className="w-3.5 h-3.5" /> Spécial plombiers & chauffagistes
           </div>
@@ -40,10 +39,10 @@ export default function SiteVitrineArtisanPlombier() {
             Création de site internet pour plombier<br className="hidden md:block" />
             <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> et chauffagiste en Savoie</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-muted-foreground max-w-2xl mb-8">
             Quand un client a une fuite à 22h, il cherche "plombier urgence" sur Google. Si vous n'avez pas de site, il appelle votre concurrent. Fluxa crée votre site internet à Chambéry, Aix-les-Bains, La Motte-Servolex, Le Bourget-du-Lac et dans toute la Savoie, en 2-3 semaines, dès 890€ tout compris.
           </p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Demander un devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
@@ -52,7 +51,7 @@ export default function SiteVitrineArtisanPlombier() {
       </section>
 
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Ce que doit contenir le site d'un plombier</h2>
           <p className="text-muted-foreground mb-8 leading-relaxed">
             Un bon site internet pour un plombier ne se résume pas à une page avec votre numéro de téléphone. Il doit rassurer le client, montrer votre sérieux, et le pousser à vous appeler plutôt qu'un autre. Voici les éléments indispensables :
@@ -77,7 +76,7 @@ export default function SiteVitrineArtisanPlombier() {
       </section>
 
       <section className="py-16 bg-gradient-to-b from-muted/20 to-background">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Combien coûte un site internet pour un plombier ?</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">
             Le prix d'un site internet varie énormément selon qui vous contactez. Voici une comparaison honnête :
@@ -129,22 +128,20 @@ export default function SiteVitrineArtisanPlombier() {
       />
 
       <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
-        <div className="container mx-auto px-6 max-w-2xl text-center">
+        <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Votre site internet plombier, livré en 2-3 semaines</h2>
           <p className="text-muted-foreground mb-8">Devis gratuit, sans engagement. On vous répond sous 48h avec une proposition adaptée à votre activité.</p>
-          <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
+          <a href="/#contact-form" className="btn btn-solid">
             Obtenir mon devis gratuit
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> 2-3 semaines</span>
             <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5" /> Réponse sous 48h</span>
             <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> Sans engagement</span>
           </div>
         </div>
       </section>
-
-      <SeoFooter />
     </div>
   );
 }

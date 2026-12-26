@@ -5,19 +5,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap');
 
 :root {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 75%;  /* Amélioration contraste : 65.1% → 75% */
-  --primary: 217 91% 60%;
+  --background: 220 7% 8%;
+  --foreground: 45 14% 95%;
+  --card: 220 7% 14%;
+  --card-foreground: 45 14% 95%;
+  --muted: 220 5% 18%;
+  --muted-foreground: 225 3% 68%;
+  --primary: 216 100% 68%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 217.2 91.2% 59.8%;
-  --border: 217.2 32.6% 17.5%;
+  --secondary: 220 5% 18%;
+  --secondary-foreground: 45 14% 95%;
+  --input: 220 4% 34%;
+  --ring: 216 100% 68%;
+  --border: 220 4% 24%;
   --radius: 1rem;
 }
 

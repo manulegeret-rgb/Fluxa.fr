@@ -1,16 +1,14 @@
+import { nbsp } from "@/lib/utils";
 import SEOHead from "@/components/SEOHead";
 import emailjs from "@emailjs/browser";
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ArrowRight, Check, Plus, Star, Instagram, Facebook, Linkedin } from "lucide-react";
-import fluxaLogo from "@/assets/logo-transparent.webp";
+import { ArrowRight, Check, Plus, Star } from "lucide-react";
 import { MethodShowcase } from "@/components/home/MethodShowcase";
 import { Reveal } from "@/components/Reveal";
 import { ARTICLES } from "@/data/articles";
 import { REVIEWS, REVIEW_AVG, REVIEW_COUNT } from "@/data/reviews";
 import { cn } from "@/lib/utils";
-import "@/styles/sable.css";
 
 // Articles mis en avant sur la home (fort intérêt SEO / questions clients fréquentes).
 // Maillage interne : la home (page la plus autoritaire) transmet du jus au blog.
@@ -41,15 +39,6 @@ const FAQ_DATA = [
   { q: "L'hébergement et le domaine sont-ils inclus ?", a: "Oui, l'hébergement et le nom de domaine sont inclus la première année. Ensuite, le renouvellement est à prévoir (environ 50 à 80 €/an selon l'hébergeur)." },
   { q: "Puis-je payer en plusieurs fois ?", a: "Oui, paiement en 2 fois sans frais : 50% à la commande, 50% à la livraison. D'autres arrangements sont possibles pour des projets plus importants." },
   { q: "Que se passe-t-il si je ne suis pas satisfait ?", a: "Nous incluons 1 round de modifications et travaillons avec vous jusqu'à validation complète. Notre objectif est votre satisfaction à 100%." },
-];
-
-const NAV = [
-  { href: "#methode", label: "Méthode" },
-  { href: "#pricing", label: "Tarifs" },
-  { href: "#pourquoi", label: "Pourquoi nous ?" },
-  { href: "#avis", label: "Avis" },
-  { href: "#blog", label: "Blog" },
-  { href: "#faq", label: "FAQ" },
 ];
 
 const STATS = [
@@ -91,23 +80,6 @@ const GUARANTEES = [
   { title: "Support dédié", text: "Un interlocuteur unique, disponible et réactif. Pas de ticket, pas de robot." },
 ];
 
-const FOOTER_PAGES = [
-  { href: "/articles", label: "Blog & conseils" },
-  { href: "/creation-site-vitrine-artisan-chambery", label: "Site internet Chambéry" },
-  { href: "/creation-site-internet-aix-les-bains", label: "Site internet Aix-les-Bains" },
-  { href: "/creation-site-internet-la-motte-servolex", label: "Site internet La Motte-Servolex" },
-  { href: "/creation-site-internet-le-bourget-du-lac", label: "Site internet Le Bourget-du-Lac" },
-  { href: "/creation-site-vitrine-plombier", label: "Site internet plombier" },
-  { href: "/creation-site-vitrine-electricien", label: "Site internet électricien" },
-  { href: "/creation-site-vitrine-paysagiste", label: "Site internet paysagiste" },
-];
-
-const SOCIALS = [
-  { href: "https://www.instagram.com/fluxa.fr", label: "Instagram", Icon: Instagram },
-  { href: "https://www.facebook.com/profile.php?id=61592734316392", label: "Facebook", Icon: Facebook },
-  { href: "https://www.linkedin.com/company/fluxa-fr/", label: "LinkedIn", Icon: Linkedin },
-];
-
 function Stars({ size = 15 }: { size?: number }) {
   return (
     <span className="inline-flex gap-0.5" role="img" aria-label="5 sur 5 étoiles">
@@ -132,7 +104,6 @@ const SECTION = "border-b border-[var(--line)] py-20 sm:py-24 lg:py-28";
 
 const Index = () => {
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState(false);
 
@@ -165,37 +136,12 @@ const Index = () => {
   };
 
   return (
-    <div className="sable min-h-screen">
+    <>
       <SEOHead />
-
-      {/* EN-TÊTE */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line)] bg-[var(--paper)]">
-        <div className="shell flex h-20 items-center justify-between gap-6">
-          <a href="/" className="flex h-20 items-center overflow-hidden">
-            <img src={fluxaLogo} alt="Fluxa" className="-ml-7 h-[150px] w-auto max-w-none" />
-          </a>
-          <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
-            {NAV.map((item) => <a key={item.href} href={item.href} className="text-[0.95rem] text-[var(--soft)] transition-colors hover:text-[var(--ink)]">{item.label}</a>)}
-          </nav>
-          <a href="#contact-form" className="btn btn-solid !hidden lg:!inline-flex">Nous contacter <ArrowRight size={15} /></a>
-          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-            <SheetTrigger asChild>
-              <button aria-label="Menu" className="grid size-11 place-items-center border border-[var(--line)] lg:hidden"><Menu size={20} /></button>
-            </SheetTrigger>
-            <SheetContent side="right" aria-describedby={undefined} className="sable w-[88vw] max-w-sm border-[var(--line)] bg-[var(--paper)]">
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <nav className="mt-12 flex flex-col">
-                {NAV.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="display border-b border-[var(--line)] py-4 text-3xl">{item.label}</a>)}
-                <a href="#contact-form" onClick={() => setMenuOpen(false)} className="btn btn-solid mt-8">Nous contacter <ArrowRight size={15} /></a>
-              </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
-      </header>
 
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden border-b border-[var(--line)] pt-20">
+        <section className="relative overflow-hidden border-b border-[var(--line)]">
           <div className="shell relative flex min-h-[calc(100svh-5rem)] flex-col justify-between pb-8 pt-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-5">
               <p className="eyebrow">Agence web · Artisans &amp; indépendants</p>
@@ -334,7 +280,7 @@ const Index = () => {
                 {HOME_ARTICLES.map((article) => (
                   <Link key={article.slug} to={`/articles/${article.slug}`} className="group grid gap-3 border-b border-[var(--line)] py-7 lg:grid-cols-12 lg:gap-8">
                     <span className="text-sm text-[var(--soft)] lg:col-span-2">{article.categoryName}<br />{article.readingTime} min</span>
-                    <h3 className="display text-[clamp(1.5rem,2.4vw,2.2rem)] !leading-[1.1] transition-colors group-hover:text-[var(--accent)] lg:col-span-6">{article.title}</h3>
+                    <h3 className="display text-[clamp(1.5rem,2.4vw,2.2rem)] !leading-[1.1] transition-colors group-hover:text-[var(--accent)] lg:col-span-6">{nbsp(article.title)}</h3>
                     <p className="line-clamp-3 text-[0.95rem] leading-relaxed text-[var(--soft)] lg:col-span-4">{article.excerpt}</p>
                   </Link>
                 ))}
@@ -402,36 +348,7 @@ const Index = () => {
         </section>
       </main>
 
-      {/* PIED DE PAGE */}
-      <footer className="relative border-t border-[var(--line)] bg-[var(--paper)]">
-        <div className="shell pb-8 pt-14">
-          <div className="grid grid-cols-2 gap-10 text-sm lg:grid-cols-12">
-            <div className="col-span-2 lg:col-span-5">
-              <p className="display text-6xl">Fluxa</p>
-              <p className="mt-5 max-w-xs leading-relaxed text-[var(--soft)]">Agence web spécialisée dans la création de sites professionnels pour artisans, TPE et indépendants.</p>
-            </div>
-            <nav aria-label="Pied de page" className="lg:col-span-2">
-              <h3 className="mb-4 font-semibold">Navigation</h3>
-              {[...NAV.filter((n) => n.href !== "#blog"), { href: "#contact", label: "Contact" }].map((l) => <a key={l.href} href={l.href} className="block py-1.5 text-[var(--soft)] hover:text-[var(--ink)]">{l.label}</a>)}
-            </nav>
-            <div className="lg:col-span-3">
-              <h3 className="mb-4 font-semibold">Ressources</h3>
-              {FOOTER_PAGES.map((l) => <a key={l.href} href={l.href} className="block py-1.5 text-[var(--soft)] hover:text-[var(--ink)]">{l.label}</a>)}
-            </div>
-            <div className="col-span-2">
-              <h3 className="mb-4 font-semibold">Suivez-nous</h3>
-              <div className="flex gap-2">
-                {SOCIALS.map(({ href, label, Icon }) => <a key={href} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid size-11 place-items-center border border-[var(--line)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--paper)]"><Icon size={17} /></a>)}
-              </div>
-            </div>
-          </div>
-          <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[var(--line)] pt-6 text-xs text-[var(--soft)]">
-            <p>© 2026 Fluxa. Tous droits réservés.</p>
-            <p className="flex gap-5"><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Confidentialité</a></p>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </>
   );
 };
 

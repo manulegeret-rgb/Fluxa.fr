@@ -52,3 +52,31 @@
 .sable details summary { list-style: none; cursor: pointer; }
 .sable details summary::-webkit-details-marker { display: none; }
 .sable details[open] summary svg { transform: rotate(45deg); }
+
+/* ── Pages intérieures : habille leurs classes existantes sans toucher aux textes ── */
+.site-page [class*="rounded"]:not(.animate-spin) { border-radius: 0; }
+.site-page .bg-primary { background-color: #2563eb; color: #fff; }
+.site-page [class*="bg-gradient-to-"]:not(.bg-clip-text) { background-image: none; }
+.site-page .bg-clip-text { background-image: none; color: var(--accent); }
+.site-page :is(h1, h2, h3) { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+.site-page h1 { max-width: 20ch; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; }
+.site-page h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.1; }
+.site-page h3 { letter-spacing: -0.02em; }
+.site-page .shell p { max-width: 46rem; }
+.site-page > div > section { border-bottom: 1px solid var(--line); }
+.site-page .text-center > h1 { margin-inline: auto; }
+
+/* Titre à gauche, contenu à droite */
+@media (min-width: 1024px) {
+  .site-page .split { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; }
+  .site-page .split > * { grid-column: 2; min-width: 0; }
+  .site-page .split > h2 { grid-column: 1; }
+}
+
+/* Pages légales : titres de section plus discrets */
+.site-page .max-w-3xl h2 { font-size: 1.5rem; }
+
+/* Les libellés longs passent à la ligne sur mobile */
+@media (max-width: 639px) {
+  .site-page a.whitespace-nowrap { height: auto; white-space: normal; text-align: center; padding-block: 0.75rem; }
+}
