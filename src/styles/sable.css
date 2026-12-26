@@ -34,7 +34,6 @@
 .sable .btn-line:hover { background: var(--ink); color: var(--paper); }
 .sable .btn svg { transition: transform 0.3s; }
 .sable .btn:hover svg { transform: translateX(4px); }
-.sable .blue-orb { background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 35%), transparent 20%), radial-gradient(circle at 60% 65%, #1741b8, transparent 62%), #2f74f5; }
 .sable .field { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 0.85rem 0; color: var(--ink); font-size: 1rem; outline: none; transition: border-color 0.2s; }
 .sable .field::placeholder { color: var(--soft); opacity: 0.8; }
 .sable .field:focus { border-color: var(--accent); }

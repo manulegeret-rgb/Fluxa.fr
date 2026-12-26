@@ -196,15 +196,12 @@ const Index = () => {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-[var(--line)] pt-20">
-          <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[34%] border-l border-[var(--line)] lg:block" />
-          <div aria-hidden="true" className="absolute -right-24 top-28 size-64 rounded-full border border-[var(--line)] lg:right-[3%] lg:top-[19%] lg:size-[28vw] lg:max-h-[30rem] lg:max-w-[30rem]" />
-          <div aria-hidden="true" className="blue-orb absolute -right-16 top-36 size-48 rounded-full lg:right-[6%] lg:top-[24%] lg:size-[22vw] lg:max-h-[24rem] lg:max-w-[24rem]" />
           <div className="shell relative flex min-h-[calc(100svh-5rem)] flex-col justify-between pb-8 pt-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-5">
               <p className="eyebrow">Agence web · Artisans &amp; indépendants</p>
               <p className="hidden text-xs text-[var(--soft)] sm:block">Cognin, Savoie</p>
             </div>
-            <h1 className="display pb-12 pt-44 text-[11vw] lg:py-14 lg:text-[clamp(5rem,8.8vw,9rem)]">
+            <h1 className="display py-14 text-[12.4vw] lg:py-10 lg:text-[clamp(4rem,min(12.5vw,17svh),12rem)]">
               <span className="rise"><span>Votre site </span></span>
               <span className="rise"><span className="text-[var(--accent)]">professionnel, </span></span>
               <span className="rise"><span>livré clé en main.</span></span>
@@ -213,7 +210,7 @@ const Index = () => {
               <p className="max-w-lg text-base leading-relaxed text-[var(--soft)] lg:col-span-5">
                 Artisan, indépendant ou petite structure. Fluxa conçoit votre site rapide, soigné et bien référencé. Vous restez concentré sur votre métier.
               </p>
-              <a href="#avis" className="flex items-center gap-3 text-sm lg:col-span-2"><Stars /> <span><b>{REVIEW_AVG.toFixed(1).replace(".", ",")}</b> sur Google</span></a>
+              <a href="#avis" className="flex items-center gap-2 whitespace-nowrap text-sm lg:col-span-2"><Stars /> <span><b>{REVIEW_AVG.toFixed(1).replace(".", ",")}</b> sur Google</span></a>
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
                 <a href="#contact-form" className="btn btn-solid whitespace-nowrap">Demander un devis gratuit <ArrowRight size={15} /></a>
                 <a href="#pricing" className="btn btn-line whitespace-nowrap bg-[var(--paper)]">Voir les tarifs</a>
@@ -366,7 +363,6 @@ const Index = () => {
 
         {/* CONTACT */}
         <section id="contact" className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
-          <div aria-hidden="true" className="blue-orb absolute -bottom-28 -left-20 hidden size-72 rounded-full lg:block" />
           <div className="shell relative grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <p className="eyebrow">Contact</p>

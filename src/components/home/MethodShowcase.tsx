@@ -25,7 +25,7 @@ function StepVisual({ step }: { step: number }) {
       <div className="grid h-full grid-cols-5 grid-rows-[auto_1fr_auto] gap-4 border border-dashed border-[var(--accent)] p-5">
         <div className="col-span-5 flex items-center justify-between"><Bar className="w-16" /><Bar className="w-32" /></div>
         <div className="col-span-3 flex flex-col justify-center gap-3"><Bar className="h-6 w-full" /><Bar className="h-6 w-3/4" /><Bar className="w-5/6" /><span className="mt-2 h-8 w-28 bg-[#2563eb]" /></div>
-        <div className="col-span-2 grid place-items-center border border-[var(--line)]"><span className="blue-orb size-16 rounded-full sm:size-24" /></div>
+        <Bar className="col-span-2 h-full" />
         <div className="col-span-5 grid grid-cols-3 gap-4"><Bar className="h-14" /><Bar className="h-14" /><Bar className="h-14" /></div>
       </div>
     );

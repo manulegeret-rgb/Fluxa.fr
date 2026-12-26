@@ -38,7 +38,7 @@ export function CookieBanner() {
       style={{ pointerEvents: "none" }}
     >
       <div
-        className="mx-auto max-w-3xl flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[16px] px-5 py-4"
+        className="mx-auto max-w-3xl lg:mx-0 lg:max-w-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[16px] px-5 py-4"
         style={{
           background: "hsl(217,33%,9%)",
           border: "1px solid hsl(217,32%,18%)",
