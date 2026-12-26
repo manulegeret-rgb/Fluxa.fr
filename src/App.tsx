@@ -2,8 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { CookieBanner } from "./components/CookieBanner";
 import { SiteHeader } from "./components/site/SiteHeader";
@@ -43,6 +43,14 @@ const ClientOnly = ({ children }: { children: React.ReactNode }) => {
 
 const AppInner = () => {
   const location = useLocation();
+  const navigationType = useNavigationType();
+
+  // Nouvelle page = haut de page (ex. formulaire → /merci). Pas sur « Retour » (POP) :
+  // le navigateur restaure la position. useLayoutEffect passe avant le défilement
+  // vers une ancre fait par l'accueil dans son useEffect.
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname, navigationType]);
 
   // La maquette de démonstration a son propre habillage ; tout le reste partage le cadre du site.
   // « /page/ » et « /page » sont la même page
