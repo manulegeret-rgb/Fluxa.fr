@@ -141,7 +141,9 @@ function removeBalanced(s, tag) {
 
 async function main() {
   const articleRoutes = await getArticleRoutes();
-  const ROUTES = [...STATIC_ROUTES, ...articleRoutes];
+  // `npm run prerender -- /cgv /merci` ne régénère que ces pages (toutes par défaut).
+  const only = process.argv.slice(2);
+  const ROUTES = [...STATIC_ROUTES, ...articleRoutes].filter((r) => !only.length || only.includes(r));
   console.log(
     `→ ${ROUTES.length} routes à pré-rendre (${articleRoutes.length} articles).`
   );

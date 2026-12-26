@@ -86,6 +86,15 @@ const CONFIG = {
       dpaUrl: "https://vercel.com/legal/dpa",
     },
     {
+      name: "EmailJS Pte. Ltd.",
+      service: "Envoi du formulaire",
+      purpose: "Transmission par email des demandes envoyées via le formulaire de contact",
+      dataTypes: ["Nom", "Email", "Type de besoin", "Message", "IP"],
+      location: "États-Unis, transfert hors UE",
+      safeguards: "Clauses Contractuelles Types (CCT)",
+      dpaUrl: "https://www.emailjs.com/legal/data-protection-agreement/",
+    },
+    {
       name: "Google Ireland Ltd.",
       service: "Google Analytics 4 & Google Ads",
       purpose: "Mesure d'audience anonymisée et suivi des conversions publicitaires",
@@ -127,7 +136,7 @@ const CONFIG = {
 
   // Transferts hors UE
   internationalTransfers:
-    "Notre hébergeur Vercel est situé aux États-Unis, et Google peut y transférer des données. Ces transferts sont encadrés par des garanties appropriées (EU-US Data Privacy Framework, Clauses Contractuelles Types 2021 de la Commission européenne et mesures complémentaires si nécessaire).",
+    "Notre hébergeur Vercel est situé aux États-Unis, EmailJS y traite les messages du formulaire, et Google peut y transférer des données. Ces transferts sont encadrés par des garanties appropriées (selon le prestataire : EU-US Data Privacy Framework, Clauses Contractuelles Types 2021 de la Commission européenne et mesures complémentaires si nécessaire).",
 
   // Sécurité (résume tes mesures)
   securityMeasures:

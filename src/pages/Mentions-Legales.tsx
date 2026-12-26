@@ -98,7 +98,7 @@ export default function MentionsLegales() {
             <p className="mt-4">
               Les données transmises via le formulaire de contact (nom, email, activité, besoin, message, etc.)
               sont utilisées uniquement pour répondre aux messages reçus. Elles sont conservées dans la boîte
-              mail de contact pendant un maximum de <strong>12 mois</strong> après le dernier échange.
+              mail de contact pendant un maximum de <strong>3 ans</strong> après le dernier contact.
             </p>
             <p className="mt-2">
               Pour exercer vos droits (accès, rectification, suppression), contactez :
