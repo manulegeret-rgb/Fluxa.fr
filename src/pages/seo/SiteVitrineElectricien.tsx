@@ -1,20 +1,32 @@
 import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, ArrowRight } from "lucide-react";
+import SeoFaq from "@/components/SeoFaq";
+import SeoFooter from "@/components/SeoFooter";
+import { applySeoHead } from "@/lib/seoHead";
+import { metierFaq } from "@/data/seoFaq";
 
 export default function SiteVitrineElectricien() {
   useEffect(() => {
-    document.title = "Création site internet électricien : Fluxa, dès 890€ tout compris";
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", "Fluxa crée le site internet de votre entreprise d'électricité. SEO local, design professionnel, formulaire de contact, hébergement inclus. Livré en 2-3 semaines dès 890€.");
+    const cleanupHead = applySeoHead({
+      title: "Création site internet électricien Savoie dès 890€ | Fluxa",
+      description: "Site internet pour électricien à Chambéry, Aix-les-Bains et en Savoie : devis en ligne, réalisations, SEO local. Clé en main dès 890€, livré en 2-3 semaines.",
+      canonicalPath: "/creation-site-vitrine-electricien",
+      breadcrumb: [
+        { name: "Accueil", url: "/" },
+        { name: "Création site internet électricien Savoie", url: "/creation-site-vitrine-electricien" },
+      ],
+    });
 
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://fluxa.fr/creation-site-vitrine-electricien";
-
-    const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet électricien", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "description": "Création de sites internet professionnels pour électriciens.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
+    const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet électricien en Savoie", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "areaServed": [
+      { "@type": "City", "name": "Chambéry" },
+      { "@type": "City", "name": "Aix-les-Bains" },
+      { "@type": "City", "name": "La Motte-Servolex" },
+      { "@type": "City", "name": "Le Bourget-du-Lac" },
+      { "@type": "AdministrativeArea", "name": "Savoie" }
+    ], "description": "Création de sites internet professionnels pour électriciens en Savoie.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
     const s = document.createElement("script"); s.type = "application/ld+json"; s.setAttribute("data-seo-page", "true"); s.text = JSON.stringify(ld); document.head.appendChild(s);
-    return () => document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove());
+    return () => { cleanupHead(); document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove()); };
   }, []);
 
   return (
@@ -25,11 +37,11 @@ export default function SiteVitrineElectricien() {
             <Zap className="w-3.5 h-3.5" /> Spécial électriciens & installateurs
           </div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-            Site internet professionnel<br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> pour électricien</span>
+            Création de site internet<br className="hidden md:block" />
+            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> pour électricien en Savoie</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Vos clients cherchent un électricien qualifié sur Google avant d'appeler. Sans site, vous ratez ces opportunités chaque jour. Fluxa crée votre site internet en 2-3 semaines, dès 890€ tout compris.
+            Vos clients cherchent un électricien qualifié sur Google avant d'appeler. Sans site, vous ratez ces opportunités chaque jour. Fluxa crée votre site internet à Chambéry, Aix-les-Bains, La Motte-Servolex, Le Bourget-du-Lac et dans toute la Savoie, en 2-3 semaines, dès 890€ tout compris.
           </p>
           <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
             Demander un devis gratuit
@@ -63,19 +75,24 @@ export default function SiteVitrineElectricien() {
 
       <section className="py-16 bg-gradient-to-b from-muted/20 to-background">
         <div className="container mx-auto px-6 max-w-4xl">
-          <h2 className="text-3xl font-bold mb-6">Notre offre site internet pour électricien</h2>
+          <h2 className="text-3xl font-bold mb-6">Prix d'un site internet pour électricien</h2>
           <div className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-6 mb-6">
             <p className="text-2xl font-bold text-primary mb-1">890€ tout compris</p>
-            <p className="text-sm text-muted-foreground mb-4">Tout ce qu'il faut pour être visible et crédible en ligne :</p>
+            <p className="text-sm text-muted-foreground mb-4">Jusqu'à 5 pages, hébergement et domaine inclus la 1ère année, paiement en 2 fois. Voici ce qui est inclus :</p>
             <ul className="grid sm:grid-cols-2 gap-2 text-sm text-muted-foreground">
-              {["5 pages personnalisées à votre activité", "Design soigné et responsive", "SEO local optimisé (votre ville + métier)", "Galerie de réalisations", "Hébergement + domaine inclus 1 an", "Formulaire de contact + appel direct mobile", "Livraison en 2-3 semaines", "Support technique inclus"].map((f, i) => (
+              {["Jusqu'à 5 pages personnalisées à votre activité", "Page services + galerie de chantiers", "SEO local optimisé (votre ville + métier)", "Formulaire de demande de devis", "Hébergement + domaine inclus 1 an", "Zone d'intervention + avis clients", "Appel direct en 1 clic sur mobile", "Support technique inclus"].map((f, i) => (
                 <li key={i} className="flex items-center gap-2"><span className="text-primary">✓</span> {f}</li>
               ))}
             </ul>
+            <p className="text-sm text-muted-foreground mt-4 pt-4 border-t border-primary/20">
+              Maintenance optionnelle à 59€/mois (2 interventions incluses). Une agence classique facture le même site 2 000 à 5 000€.
+            </p>
           </div>
           <p className="text-sm text-muted-foreground">Paiement en 2 fois sans frais · Propriété totale du site · 1 round de modifications inclus</p>
         </div>
       </section>
+
+      <SeoFaq items={metierFaq("électricien")} />
 
       <RelatedArticles
         slugs={[
@@ -100,6 +117,8 @@ export default function SiteVitrineElectricien() {
           </div>
         </div>
       </section>
+
+      <SeoFooter />
     </div>
   );
 }

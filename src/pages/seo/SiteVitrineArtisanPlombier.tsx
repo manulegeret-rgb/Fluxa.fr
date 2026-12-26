@@ -1,20 +1,32 @@
 import { useEffect } from "react";
 import { CheckCircle2, Zap, Shield, Clock, Wrench, ArrowRight } from "lucide-react";
 import RelatedArticles from "@/components/RelatedArticles";
+import SeoFaq from "@/components/SeoFaq";
+import SeoFooter from "@/components/SeoFooter";
+import { applySeoHead } from "@/lib/seoHead";
+import { metierFaq } from "@/data/seoFaq";
 
 export default function SiteVitrineArtisanPlombier() {
   useEffect(() => {
-    document.title = "Création site internet plombier : Fluxa, dès 890€ tout compris";
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", "Fluxa crée le site internet de votre entreprise de plomberie. Design professionnel, SEO local, formulaire de contact, hébergement inclus. Livré en 2-3 semaines dès 890€.");
+    const cleanupHead = applySeoHead({
+      title: "Création site internet plombier en Savoie dès 890€ | Fluxa",
+      description: "Site internet pour plombier à Chambéry, Aix-les-Bains et en Savoie : devis en ligne, réalisations, SEO local. Clé en main dès 890€, livré en 2-3 semaines.",
+      canonicalPath: "/creation-site-vitrine-plombier",
+      breadcrumb: [
+        { name: "Accueil", url: "/" },
+        { name: "Création site internet plombier Savoie", url: "/creation-site-vitrine-plombier" },
+      ],
+    });
 
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://fluxa.fr/creation-site-vitrine-plombier";
-
-    const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet plombier", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "description": "Création de sites internet professionnels pour plombiers.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
+    const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet plombier en Savoie", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "areaServed": [
+      { "@type": "City", "name": "Chambéry" },
+      { "@type": "City", "name": "Aix-les-Bains" },
+      { "@type": "City", "name": "La Motte-Servolex" },
+      { "@type": "City", "name": "Le Bourget-du-Lac" },
+      { "@type": "AdministrativeArea", "name": "Savoie" }
+    ], "description": "Création de sites internet professionnels pour plombiers et chauffagistes en Savoie.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
     const s = document.createElement("script"); s.type = "application/ld+json"; s.setAttribute("data-seo-page", "true"); s.text = JSON.stringify(ld); document.head.appendChild(s);
-    return () => document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove());
+    return () => { cleanupHead(); document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove()); };
   }, []);
 
   return (
@@ -25,11 +37,11 @@ export default function SiteVitrineArtisanPlombier() {
             <Wrench className="w-3.5 h-3.5" /> Spécial plombiers & chauffagistes
           </div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-            Site internet professionnel<br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> pour plombier</span>
+            Création de site internet pour plombier<br className="hidden md:block" />
+            <span className="bg-gradient-to-r from-primary to-[hsl(217,77%,39%)] bg-clip-text text-transparent"> et chauffagiste en Savoie</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Quand un client a une fuite à 22h, il cherche "plombier urgence" sur Google. Si vous n'avez pas de site, il appelle votre concurrent. Fluxa crée votre site internet en 2-3 semaines, dès 890€ tout compris.
+            Quand un client a une fuite à 22h, il cherche "plombier urgence" sur Google. Si vous n'avez pas de site, il appelle votre concurrent. Fluxa crée votre site internet à Chambéry, Aix-les-Bains, La Motte-Servolex, Le Bourget-du-Lac et dans toute la Savoie, en 2-3 semaines, dès 890€ tout compris.
           </p>
           <a href="/#contact-form" className="group inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-base font-semibold bg-primary text-primary-foreground hover:opacity-90 transition">
             Demander un devis gratuit
@@ -95,13 +107,18 @@ export default function SiteVitrineArtisanPlombier() {
             <p className="text-2xl font-bold text-primary mb-1">890€ tout compris</p>
             <p className="text-sm text-muted-foreground mb-4">Formule site internet Fluxa — ce qui est inclus :</p>
             <ul className="grid sm:grid-cols-2 gap-2 text-sm text-muted-foreground">
-              {["5 pages (Accueil, Services, Galerie, À propos, Contact)", "Design responsive mobile + desktop", "SEO local optimisé pour votre ville", "Formulaire de contact fonctionnel", "Hébergement sécurisé inclus 1ère année", "Nom de domaine inclus 1ère année", "1 round de modifications", "Support technique inclus"].map((f, i) => (
+              {["Jusqu'à 5 pages (services, galerie de chantiers, contact…)", "Design responsive mobile + desktop", "SEO local optimisé pour votre ville", "Formulaire de demande de devis", "Hébergement sécurisé inclus 1ère année", "Nom de domaine inclus 1ère année", "Zone d'intervention + avis clients", "Support technique inclus"].map((f, i) => (
                 <li key={i} className="flex items-center gap-2"><span className="text-primary">✓</span> {f}</li>
               ))}
             </ul>
+            <p className="text-sm text-muted-foreground mt-4 pt-4 border-t border-primary/20">
+              Paiement en 2 fois sans frais · Maintenance optionnelle à 59€/mois (2 interventions incluses). Une agence classique facture le même site 2 000 à 5 000€.
+            </p>
           </div>
         </div>
       </section>
+
+      <SeoFaq items={metierFaq("plombier")} />
 
       <RelatedArticles
         slugs={[
@@ -126,6 +143,8 @@ export default function SiteVitrineArtisanPlombier() {
           </div>
         </div>
       </section>
+
+      <SeoFooter />
     </div>
   );
 }

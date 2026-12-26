@@ -787,6 +787,7 @@ const Index = () => {
                   { href: "/creation-site-vitrine-artisan-chambery", label: "Site internet Chambéry" },
                   { href: "/creation-site-internet-aix-les-bains", label: "Site internet Aix-les-Bains" },
                   { href: "/creation-site-internet-la-motte-servolex", label: "Site internet La Motte-Servolex" },
+                  { href: "/creation-site-internet-le-bourget-du-lac", label: "Site internet Le Bourget-du-Lac" },
                   { href: "/creation-site-vitrine-plombier", label: "Site internet plombier" },
                   { href: "/creation-site-vitrine-electricien", label: "Site internet électricien" },
                   { href: "/creation-site-vitrine-paysagiste", label: "Site internet paysagiste" },

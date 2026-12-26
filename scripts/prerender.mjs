@@ -57,6 +57,7 @@ const STATIC_ROUTES = [
   "/creation-site-vitrine-paysagiste",
   "/creation-site-internet-aix-les-bains",
   "/creation-site-internet-la-motte-servolex",
+  "/creation-site-internet-le-bourget-du-lac",
   "/prix-site-vitrine-2026",
 ];
 

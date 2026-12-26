@@ -24,6 +24,7 @@ import SiteVitrinePaysagiste from "./pages/seo/SiteVitrinePaysagiste";
 import PrixSiteVitrine from "./pages/seo/PrixSiteVitrine";
 import SiteInternetAixLesBains from "./pages/seo/SiteInternetAixLesBains";
 import SiteInternetLaMotteServolex from "./pages/seo/SiteInternetLaMotteServolex";
+import SiteInternetLeBourgetDuLac from "./pages/seo/SiteInternetLeBourgetDuLac";
 
 const queryClient = new QueryClient();
 
@@ -104,24 +105,27 @@ const AppInner = () => {
   const location = useLocation();
 
   // Cache le header sur la home et les pages sans header
+  // « /page/ » et « /page » sont la même page
+  const path = location.pathname.replace(/\/+$/, "") || "/";
   const hideHeader =
-    location.pathname === "/" ||
-    location.pathname === "/mentions-legales" ||
-    location.pathname === "/politique-confidentialite" ||
-    location.pathname === "/cgv" ||
-    location.pathname === "/ressources" ||
-    location.pathname === "/articles" ||
-    location.pathname.startsWith("/articles/") || // Cache aussi sur les pages articles individuels
-    location.pathname === "/guide-complet-roi-automatisation-artisans" ||
-    location.pathname === "/merci" ||
-    location.pathname === "/maquette-exemple" ||
-    location.pathname === "/creation-site-vitrine-artisan-chambery" ||
-    location.pathname === "/creation-site-vitrine-plombier" ||
-    location.pathname === "/creation-site-vitrine-electricien" ||
-    location.pathname === "/creation-site-vitrine-paysagiste" ||
-    location.pathname === "/creation-site-internet-aix-les-bains" ||
-    location.pathname === "/creation-site-internet-la-motte-servolex" ||
-    location.pathname === "/prix-site-vitrine-2026";
+    path === "/" ||
+    path === "/mentions-legales" ||
+    path === "/politique-confidentialite" ||
+    path === "/cgv" ||
+    path === "/ressources" ||
+    path === "/articles" ||
+    path.startsWith("/articles/") || // Cache aussi sur les pages articles individuels
+    path === "/guide-complet-roi-automatisation-artisans" ||
+    path === "/merci" ||
+    path === "/maquette-exemple" ||
+    path === "/creation-site-vitrine-artisan-chambery" ||
+    path === "/creation-site-vitrine-plombier" ||
+    path === "/creation-site-vitrine-electricien" ||
+    path === "/creation-site-vitrine-paysagiste" ||
+    path === "/creation-site-internet-aix-les-bains" ||
+    path === "/creation-site-internet-la-motte-servolex" ||
+    path === "/creation-site-internet-le-bourget-du-lac" ||
+    path === "/prix-site-vitrine-2026";
 
   return (
     <>
@@ -152,6 +156,7 @@ const AppInner = () => {
         <Route path="/creation-site-vitrine-paysagiste" element={<SiteVitrinePaysagiste />} />
         <Route path="/creation-site-internet-aix-les-bains" element={<SiteInternetAixLesBains />} />
         <Route path="/creation-site-internet-la-motte-servolex" element={<SiteInternetLaMotteServolex />} />
+        <Route path="/creation-site-internet-le-bourget-du-lac" element={<SiteInternetLeBourgetDuLac />} />
         <Route path="/prix-site-vitrine-2026" element={<PrixSiteVitrine />} />
 
         {/* Catch-all 404 route */}

@@ -1,16 +1,22 @@
 import { useEffect } from "react";
 import RelatedArticles from "@/components/RelatedArticles";
 import { CheckCircle2, Zap, Shield, Clock, MapPin, ArrowRight } from "lucide-react";
+import SeoFaq from "@/components/SeoFaq";
+import SeoFooter from "@/components/SeoFooter";
+import { applySeoHead } from "@/lib/seoHead";
+import { cityFaq } from "@/data/seoFaq";
 
 export default function SiteInternetLaMotteServolex() {
   useEffect(() => {
-    document.title = "Création site internet La Motte-Servolex : Fluxa, dès 890€";
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", "Fluxa crée votre site internet professionnel à La Motte-Servolex : artisan, TPE ou indépendant. Responsive, SEO local, hébergement inclus, livré en 2-3 semaines dès 890€.");
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = "https://fluxa.fr/creation-site-internet-la-motte-servolex";
+    const cleanupHead = applySeoHead({
+      title: "Agence web La Motte-Servolex : création site dès 890€",
+      description: "Agence web à La Motte-Servolex : Fluxa crée le site internet de votre entreprise, artisan ou TPE. SEO local, hébergement inclus, livré en 2-3 semaines.",
+      canonicalPath: "/creation-site-internet-la-motte-servolex",
+      breadcrumb: [
+        { name: "Accueil", url: "/" },
+        { name: "Création site internet La Motte-Servolex", url: "/creation-site-internet-la-motte-servolex" },
+      ],
+    });
 
     const ld = { "@context": "https://schema.org", "@type": "Service", "name": "Création site internet La Motte-Servolex", "provider": { "@type": "LocalBusiness", "name": "Fluxa", "url": "https://fluxa.fr" }, "areaServed": [
       { "@type": "City", "name": "La Motte-Servolex" },
@@ -20,7 +26,7 @@ export default function SiteInternetLaMotteServolex() {
       { "@type": "AdministrativeArea", "name": "Savoie" }
     ], "description": "Création de sites internet professionnels pour artisans, TPE et indépendants à La Motte-Servolex et dans l'agglomération de Chambéry.", "offers": { "@type": "Offer", "price": "890", "priceCurrency": "EUR" } };
     const s = document.createElement("script"); s.type = "application/ld+json"; s.setAttribute("data-seo-page", "true"); s.text = JSON.stringify(ld); document.head.appendChild(s);
-    return () => document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove());
+    return () => { cleanupHead(); document.querySelectorAll('script[data-seo-page]').forEach(e => e.remove()); };
   }, []);
 
   return (
@@ -69,6 +75,16 @@ export default function SiteInternetLaMotteServolex() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Agence web locale */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl font-bold mb-4">Votre agence web à La Motte-Servolex</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Fluxa est l'<strong className="text-foreground">agence web à La Motte-Servolex</strong> qui conçoit des sites pensés pour les pros du territoire. Installés à Cognin, la commune voisine, nous sommes à quelques minutes seulement : un rendez-vous en présentiel est tout à fait possible pour faire connaissance et cadrer votre projet. Nous connaissons bien le tissu local, de l'hypercentre aux entreprises de Savoie Technolac, et nous en tenons compte dans la stratégie de référencement. Que vous soyez artisan, commerçant ou indépendant, notre travail de <strong className="text-foreground">création de sites internet à La Motte-Servolex</strong> vise un objectif clair : vous rendre visible auprès de vos clients de l'agglomération chambérienne, dès 890€ tout compris.
+          </p>
         </div>
       </section>
 
@@ -133,12 +149,34 @@ export default function SiteInternetLaMotteServolex() {
             Voisins directs depuis Cognin, nous intervenons pour les professionnels de La Motte-Servolex et de tout le bassin chambérien, en présentiel ou à distance selon votre préférence.
           </p>
           <div className="flex flex-wrap gap-2">
-            {["La Motte-Servolex", "Cognin", "Chambéry", "Le Bourget-du-Lac", "Vimines", "Saint-Sulpice", "Savoie Technolac", "Savoie"].map(v => (
-              <span key={v} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary">{v}</span>
-            ))}
+            {[
+              { v: "La Motte-Servolex" },
+              { v: "Cognin" },
+              { v: "Chambéry", href: "/creation-site-vitrine-artisan-chambery" },
+              { v: "Le Bourget-du-Lac", href: "/creation-site-internet-le-bourget-du-lac" },
+              { v: "Aix-les-Bains", href: "/creation-site-internet-aix-les-bains" },
+              { v: "Vimines" },
+              { v: "Saint-Sulpice" },
+              { v: "Savoie Technolac" },
+              { v: "Savoie" },
+            ].map(({ v, href }) =>
+              href ? (
+                <a key={v} href={href} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">{v}</a>
+              ) : (
+                <span key={v} className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary">{v}</span>
+              )
+            )}
           </div>
+          <p className="text-sm text-muted-foreground mt-6">
+            Spécialisé par métier :{" "}
+            <a href="/creation-site-vitrine-plombier" className="text-primary hover:underline">site internet plombier</a>,{" "}
+            <a href="/creation-site-vitrine-electricien" className="text-primary hover:underline">électricien</a>,{" "}
+            <a href="/creation-site-vitrine-paysagiste" className="text-primary hover:underline">paysagiste</a>.
+          </p>
         </div>
       </section>
+
+      <SeoFaq items={cityFaq("La Motte-Servolex")} />
 
       <RelatedArticles
         slugs={[
@@ -164,6 +202,8 @@ export default function SiteInternetLaMotteServolex() {
           </div>
         </div>
       </section>
+
+      <SeoFooter />
     </div>
   );
 }
