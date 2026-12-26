@@ -1,0 +1,55 @@
+/* Thème de la page d'accueil, adapté du modèle Sable (MIT, voir THIRD_PARTY_LICENSES.md).
+   Tout est limité à .sable : les autres pages ne sont pas touchées. */
+.sable {
+  --paper: #131416;
+  --surface: #1b1c1f;
+  --ink: #f3f2ef;
+  --soft: #a9aaad;
+  --line: rgb(243 242 239 / 16%);
+  --accent: #5b9bff;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+.sable-light {
+  --paper: #f3f2ef;
+  --surface: #ffffff;
+  --ink: #151515;
+  --soft: #5d5d57;
+  --line: rgb(21 21 21 / 16%);
+  --accent: #1d5fe0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sable ::selection { background: #2563eb; color: #fff; }
+.sable :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sable .shell { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4.5rem); }
+.sable .display { font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.05em; line-height: 0.98; font-weight: 500; }
+.sable .eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.72rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; }
+.sable .eyebrow::before { width: 0.4rem; height: 0.4rem; border-radius: 999px; background: var(--accent); content: ""; }
+.sable .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.4rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+.sable .btn-solid { background: #2563eb; color: #fff; }
+.sable .btn-solid:hover { background: var(--ink); color: var(--paper); }
+.sable .btn-line { border: 1px solid var(--line); }
+.sable .btn-line:hover { background: var(--ink); color: var(--paper); }
+.sable .btn svg { transition: transform 0.3s; }
+.sable .btn:hover svg { transform: translateX(4px); }
+.sable .blue-orb { background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 35%), transparent 20%), radial-gradient(circle at 60% 65%, #1741b8, transparent 62%), #2f74f5; }
+.sable .field { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 0.85rem 0; color: var(--ink); font-size: 1rem; outline: none; transition: border-color 0.2s; }
+.sable .field::placeholder { color: var(--soft); opacity: 0.8; }
+.sable .field:focus { border-color: var(--accent); }
+.sable .field option { background: #1b1c1f; color: #f3f2ef; }
+
+/* Entrée du titre en CSS : elle se joue même si l'onglet est en arrière-plan. */
+.sable .rise { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.sable .rise > span { display: block; animation: sable-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sable .rise:nth-child(2) > span { animation-delay: 0.1s; }
+.sable .rise:nth-child(3) > span { animation-delay: 0.2s; }
+@keyframes sable-rise { from { transform: translateY(110%); } }
+
+.sable .step-visual { animation: sable-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes sable-swap { from { opacity: 0; transform: translateY(10px); } }
+
+.sable details summary { list-style: none; cursor: pointer; }
+.sable details summary::-webkit-details-marker { display: none; }
+.sable details[open] summary svg { transform: rotate(45deg); }
