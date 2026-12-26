@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getCachedArticles, loadArticles, type ArticleParagraph } from "@/lib/articleData";
 
 // Fonction pour rendre le texte avec Markdown (gras, italique)
 function renderMarkdown(text: string) {
@@ -62,37 +63,28 @@ const T = {
   section: "mb-10",
 };
 
-interface ArticleParagraph {
-  text: string;
-  style: string;
-}
-
 interface ArticleContentProps {
   filename: string;
 }
 
 export default function ArticleContent({ filename }: ArticleContentProps) {
-  const [paragraphs, setParagraphs] = useState<ArticleParagraph[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Déjà en cache sur une page pré-rendue (cf. main.tsx) : le 1er rendu contient
+  // alors le texte, comme le HTML statique, et l'hydratation réussit.
+  const [articles, setArticles] = useState(getCachedArticles);
 
   useEffect(() => {
-    // Charger le contenu depuis articles_extracted.json
-    fetch('/articles_extracted.json')
-      .then(res => res.json())
-      .then(data => {
-        const articleData = data[filename];
-        if (articleData) {
-          setParagraphs(articleData.paragraphs);
-        }
-        setLoading(false);
-      })
+    if (articles) return;
+    loadArticles()
+      .then(setArticles)
       .catch(err => {
         console.error('Erreur chargement article:', err);
-        setLoading(false);
+        setArticles({});
       });
-  }, [filename]);
+  }, [articles]);
 
-  if (loading) {
+  const paragraphs = articles?.[filename]?.paragraphs ?? [];
+
+  if (!articles) {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>

@@ -18,6 +18,11 @@ const T = {
 export default function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
 
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [slug]);
+
   // Trouver l'article
   const article = ARTICLES.find((a) => a.slug === slug);
 
@@ -26,16 +31,12 @@ export default function ArticleDetail() {
     return <Navigate to="/articles" replace />;
   }
 
-  // Scroll to top on mount
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [slug]);
-
   // Formater la date
   const formattedDate = new Date(article.publishDate).toLocaleDateString("fr-FR", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC", // même date pour tous, quel que soit le fuseau (hydratation)
   });
 
   // Partager sur les réseaux

@@ -20,11 +20,11 @@ import { dirname, join } from "node:path";
 import { mkdir, writeFile, rm, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import puppeteer from "puppeteer";
+import { preview } from "vite";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const PORT = 4178;
-const BASE = `http://localhost:${PORT}`;
 
 // Slugs d'articles dérivés de src/data/articles.ts (source unique de vérité).
 // On lit le fichier en texte et on extrait les "slug": "...", pour ne pas avoir
@@ -149,14 +149,11 @@ async function main() {
   await run("npm", ["run", "build"]);
 
   console.log("→ Démarrage du serveur de preview…");
-  const server = spawn("npm", ["run", "preview", "--", "--port", String(PORT)], {
-    cwd: ROOT,
-    shell: true,
-    stdio: "ignore",
-  });
-
-  // Laisse le serveur démarrer.
-  await new Promise((r) => setTimeout(r, 3000));
+  // Dans ce processus (pas de serveur orphelin sous Windows) et sur l'URL réelle :
+  // si PORT est pris, Vite en choisit un autre, et viser PORT capturerait un autre site.
+  const server = await preview({ root: ROOT, preview: { port: PORT, strictPort: false, open: false } });
+  const BASE = server.resolvedUrls.local[0].replace(/\/$/, "");
+  console.log(`  ${BASE}`);
 
   const browser = await puppeteer.launch({ headless: true });
   const warnings = [];
@@ -189,6 +186,22 @@ async function main() {
         await new Promise((r) => setTimeout(r, 1500));
       }
 
+      // React crée un nœud texte par expression JSX ("({n})" = 3 nœuds), mais la
+      // sérialisation les fusionne -> mismatch à l'hydratation (#425/#418/#423).
+      // On les sépare par un commentaire, comme le fait ReactDOMServer.
+      await page.evaluate(() => {
+        const walker = document.createTreeWalker(
+          document.getElementById("root"),
+          NodeFilter.SHOW_TEXT
+        );
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.previousSibling?.nodeType === Node.TEXT_NODE) {
+            node.before(document.createComment(" "));
+          }
+        }
+      });
+
       let html = await page.content();
       html = postProcess(html);
 
@@ -208,7 +221,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    server.kill();
+    server.httpServer.close();
   }
 
   if (warnings.length) {
