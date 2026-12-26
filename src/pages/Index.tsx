@@ -13,9 +13,9 @@ import { REVIEWS, REVIEW_AVG, REVIEW_COUNT } from "@/data/reviews";
 // Articles mis en avant sur la home (fort intérêt SEO / questions clients fréquentes).
 // Maillage interne : la home (page la plus autoritaire) transmet du jus au blog.
 const HOME_ARTICLES = [
+  "tendances-site-internet-2027",
   "combien-coute-un-site-vitrine-professionnel-en-2025",
   "seo-local-artisan-comment-apparaitre-dans-google-maps-et-les-recherches-locales",
-  "pourquoi-un-site-vitrine-est-indispensable-pour-un-artisan-en-2025",
 ]
   .map((slug) => ARTICLES.find((a) => a.slug === slug))
   .filter((a): a is (typeof ARTICLES)[number] => Boolean(a));
@@ -97,11 +97,11 @@ const Index = () => {
   }, []);
 
   useEffect(() => {
-    const target = sessionStorage.getItem("scrollTo");
+    const target = sessionStorage.getItem("scrollTo") || window.location.hash.slice(1);
     if (target) {
       sessionStorage.removeItem("scrollTo");
       document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "/");
+      history.replaceState(null, "", "/" + window.location.search);
     }
   }, []);
 

@@ -10,7 +10,7 @@
   <!-- Hub articles et ressources -->
   <url>
     <loc>https://fluxa.fr/articles</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 
   <url>
@@ -25,6 +25,11 @@
   </url>
 
   <!-- Articles individuels -->
+  <url>
+    <loc>https://fluxa.fr/articles/tendances-site-internet-2027</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+
   <url>
     <loc>https://fluxa.fr/articles/pourquoi-un-site-vitrine-est-indispensable-pour-un-artisan-en-2025</loc>
     <lastmod>2026-01-15</lastmod>

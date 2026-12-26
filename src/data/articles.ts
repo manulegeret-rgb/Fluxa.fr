@@ -19,6 +19,21 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    "id": "tendances-site-internet-2027",
+    "slug": "tendances-site-internet-2027",
+    "title": "Tendances site internet 2027 : l'essentiel pour votre entreprise",
+    "metaDescription": "Réponses IA de Google, mise à jour de janvier 2027, vitesse, vraies photos : les tendances site internet 2027 utiles aux TPE et celles à ignorer.",
+    "excerpt": "Google répond désormais avec l'IA et prépare une mise à jour pour janvier 2027. Voici ce qui compte vraiment pour le site d'une petite entreprise, ce que vous pouvez ignorer, et un plan d'action simple pour bien démarrer l'année...",
+    "category": "seo-visibilite",
+    "categoryName": "SEO & Visibilité",
+    "keywords": ["tendances site internet 2027", "tendances web 2027", "Aperçus IA Google", "Mode IA Google", "refonte site internet 2027"],
+    "readingTime": 6,
+    "publishDate": "2026-12-26",
+    "author": "Emmanuel Légeret",
+    "image": "/articles/tendances-site-internet-2027.jpg",
+    "filename": "tendances-site-internet-2027.docx"
+  },
+  {
     "id": "pourquoi-un-site-vitrine-est-indispensable-pour-un-artisan-en-2025",
     "slug": "pourquoi-un-site-vitrine-est-indispensable-pour-un-artisan-en-2025",
     "title": "Pourquoi un site internet est indispensable pour un artisan en 2026",
@@ -209,7 +224,7 @@ export const CATEGORIES = [
   {
     "slug": "seo-visibilite",
     "name": "SEO & Visibilité",
-    "count": 3
+    "count": 4
   },
   {
     "slug": "conseils-web",

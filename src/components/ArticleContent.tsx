@@ -6,8 +6,8 @@ function renderMarkdown(text: string) {
   let lastIndex = 0;
   let key = 0;
 
-  // Regex pour détecter **gras** et *italique*
-  const regex = /(\*\*.*?\*\*|\*.*?\*)/g;
+  // Regex pour détecter [lien](url), **gras** et *italique*
+  const regex = /(\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]*\)|\*\*.*?\*\*|\*.*?\*)/g;
   let match;
 
   while ((match = regex.exec(text)) !== null) {
@@ -17,7 +17,21 @@ function renderMarkdown(text: string) {
     }
 
     const matched = match[0];
-    if (matched.startsWith('**') && matched.endsWith('**')) {
+    if (matched.startsWith('[')) {
+      // Lien interne (/...) ou externe (https://...)
+      const [label, href] = matched.slice(1, -1).split('](');
+      const external = !href.startsWith('/');
+      parts.push(
+        <a
+          key={key++}
+          href={href}
+          className="text-primary underline underline-offset-4 hover:no-underline"
+          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {label}
+        </a>
+      );
+    } else if (matched.startsWith('**') && matched.endsWith('**')) {
       // Gras
       parts.push(<strong key={key++} className="font-bold text-foreground">{matched.slice(2, -2)}</strong>);
     } else if (matched.startsWith('*') && matched.endsWith('*')) {
