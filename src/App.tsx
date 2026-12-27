@@ -8,8 +8,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { CookieBanner } from "./components/CookieBanner";
 import { SiteHeader } from "./components/site/SiteHeader";
 import { SiteFooter } from "./components/site/SiteFooter";
-import "@/styles/sable.css";
-import "@/styles/accueil.css";
+import "@/styles/site.css";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import MentionsLegales from "./pages/Mentions-Legales";
@@ -62,9 +61,9 @@ const AppInner = () => {
     <>
       <ClientOnly><CookieBanner /></ClientOnly>
 
-      <div className={bare ? undefined : path === "/" ? "sable accueil" : "sable"}>
+      <div className={bare ? undefined : "site"}>
       {!bare && <SiteHeader />}
-      <div className={bare ? undefined : path === "/" ? undefined : "site-page pt-20"}>
+      <div className={bare ? undefined : path === "/" ? undefined : "site-page"}>
       <Routes>
         {/* Routes principales */}
         <Route path="/" element={<Index />} />

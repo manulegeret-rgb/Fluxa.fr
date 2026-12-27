@@ -31,7 +31,7 @@ export default function SiteInternetLaMotteServolex() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
+      <section className="py-20 md:py-28">
         <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             <MapPin className="w-3.5 h-3.5" /> La Motte-Servolex · Chambéry · Savoie
@@ -134,7 +134,7 @@ export default function SiteInternetLaMotteServolex() {
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Shield className="w-4 h-4 text-emerald-400" />
+            <Shield className="w-4 h-4 text-emerald-800" />
             Satisfaction garantie · Propriété totale du code · Support inclus
           </div>
         </div>
@@ -186,7 +186,7 @@ export default function SiteInternetLaMotteServolex() {
       />
 
       {/* CTA final */}
-      <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
+      <section className="py-20 nuit !bg-[#0040b0]">
         <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Prêt à être visible à La Motte-Servolex ?</h2>
           <p className="text-muted-foreground mb-8">Contactez-nous pour un devis gratuit et personnalisé. Réponse sous 48h, sans engagement.</p>

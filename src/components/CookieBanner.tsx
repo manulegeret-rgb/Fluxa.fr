@@ -38,19 +38,18 @@ export function CookieBanner() {
       style={{ pointerEvents: "none" }}
     >
       <div
-        className="mx-auto max-w-3xl lg:mx-0 lg:max-w-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4  px-5 py-4"
+        className="mx-auto max-w-3xl lg:mx-0 lg:max-w-2xl flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl px-5 py-4"
         style={{
-          background: "#1b1c1f",
-          border: "1px solid #3a3b3e",
-          boxShadow: "0 -8px 40px -16px rgba(0,0,0,0.6), 0 24px 60px -20px rgba(0,0,0,0.8)",
-          backdropFilter: "blur(12px)",
+          background: "#fff",
+          border: "1px solid rgb(14 26 51 / 13%)",
+          boxShadow: "0 16px 48px -16px rgb(14 26 51 / 35%)",
           pointerEvents: "all",
         }}
       >
         {/* Texte */}
-        <p className="text-[13.5px] flex-1 leading-relaxed" style={{ color: "hsl(215,20%,65%)" }}>
+        <p className="text-[13.5px] flex-1 leading-relaxed" style={{ color: "#4d5b76" }}>
           Nous utilisons des cookies de mesure d'audience (Google Analytics) et de suivi des conversions publicitaires (Google Ads). Vous pouvez les accepter ou les refuser.{" "}
-          <a href="/politique-confidentialite" className="underline underline-offset-2 hover:text-white transition-colors" style={{ color: "hsl(217,91%,65%)" }}>
+          <a href="/politique-confidentialite" className="underline underline-offset-2 " style={{ color: "#0040b0" }}>
             Politique de confidentialité
           </a>
         </p>
@@ -59,24 +58,24 @@ export function CookieBanner() {
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={decline}
-            className="text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-[1px]"
+            className="text-[13px] font-semibold text-[#0e1a33] transition-colors hover:border-[#0040b0]"
             style={{
               padding: "8px 18px",
               borderRadius: 9,
-              background: "hsl(217,32%,16%)",
-              border: "1px solid hsl(217,32%,26%)",
+              background: "#f3f6fb",
+              border: "1px solid rgb(14 26 51 / 35%)",
             }}
           >
             Refuser
           </button>
           <button
             onClick={accept}
-            className="text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-[1px]"
+            className="text-[13px] font-semibold text-[#0e1a33] transition-colors hover:border-[#0040b0]"
             style={{
               padding: "8px 18px",
               borderRadius: 9,
-              background: "hsl(217,32%,16%)",
-              border: "1px solid hsl(217,32%,26%)",
+              background: "#f3f6fb",
+              border: "1px solid rgb(14 26 51 / 35%)",
             }}
           >
             Accepter

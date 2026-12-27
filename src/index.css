@@ -2,28 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap');
-
 :root {
-  --background: 220 7% 8%;
-  --foreground: 45 14% 95%;
-  --card: 220 7% 14%;
-  --card-foreground: 45 14% 95%;
-  --muted: 220 5% 18%;
-  --muted-foreground: 225 3% 68%;
-  --primary: 216 100% 68%;
+  --background: 218 50% 97%;
+  --foreground: 221 57% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 221 57% 13%;
+  --muted: 217 40% 92%;
+  --muted-foreground: 220 21% 38%;
+  --primary: 218 100% 35%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 220 5% 18%;
-  --secondary-foreground: 45 14% 95%;
-  --input: 220 4% 34%;
-  --ring: 216 100% 68%;
-  --border: 220 4% 24%;
+  --secondary: 217 40% 92%;
+  --secondary-foreground: 221 57% 13%;
+  --input: 218 20% 72%;
+  --ring: 206 100% 47%;
+  --border: 217 26% 86%;
   --radius: 1rem;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 104px;
   overflow-x: hidden;
 }
 

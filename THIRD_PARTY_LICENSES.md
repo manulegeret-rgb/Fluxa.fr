@@ -1,4 +1,4 @@
-Le design de la page d accueil (src/pages/Index.tsx, src/components/home/, src/styles/sable.css)
+Le design de la page d accueil (src/pages/Index.tsx, src/styles/site.css)
 est adapté du modèle Sable : https://github.com/jawadcraft/sable-creative-studio-template
 Aucune image du modèle n est utilisée.
 

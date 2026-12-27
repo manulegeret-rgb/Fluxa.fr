@@ -189,7 +189,7 @@ export default function CGV() {
         </section>
 
         {/* Contact */}
-        <section className="mb-8 border-t border-white/10 pt-8">
+        <section className="mb-8 border-t border-border pt-8">
           <h2 className="text-lg font-semibold text-foreground mb-3">Contact</h2>
           <p className="text-muted-foreground leading-relaxed">
             Emmanuel Légeret · Fluxa<br />

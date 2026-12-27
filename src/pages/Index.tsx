@@ -316,7 +316,7 @@ const Index = () => {
             <div>
               <h2 className="display text-balance text-[clamp(2.6rem,6vw,5rem)]">Parlons de votre site</h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-[var(--soft)]">Quelques lignes suffisent. Vous recevez un devis personnalisé sous 48 h, sans engagement.</p>
-              <p className="mt-8 text-lg leading-loose"><a href="mailto:fluxa.contact@gmail.com" className="underline underline-offset-4">fluxa.contact@gmail.com</a><br />Cognin, Savoie. Partout en France.</p>
+              <p className="mt-8 text-lg leading-loose"><a href="mailto:fluxa.contact@gmail.com" className="underline underline-offset-4">fluxa.contact@gmail.com</a><br />Basé à Cognin, près de Chambéry</p>
             </div>
             <div id="contact-form" className="formulaire rounded-3xl p-6 sm:p-10">
               <form onSubmit={onSubmit} className="flex flex-col gap-6">

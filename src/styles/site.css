@@ -1,0 +1,101 @@
+/* Thème du site : clair, aux couleurs du logo (#0088f0, #0040b0) et du bleu nuit de la carte.
+   Limité à .site ; /maquette-exemple a son propre habillage. Base adaptée de Sable (MIT). */
+.site {
+  --paper: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #0e1a33;
+  --soft: #4d5b76;
+  --line: rgb(14 26 51 / 13%);
+  --accent: #0040b0;
+  --vif: #0088f0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Figtree, "Helvetica Neue", Arial, sans-serif;
+}
+/* Sections foncées : les jetons Tailwind (index.css) suivent aussi */
+.site .nuit, .site > footer {
+  --paper: #0b1530;
+  --surface: #132145;
+  --ink: #ffffff;
+  --soft: #b3c0da;
+  --line: rgb(255 255 255 / 16%);
+  --accent: #5cb6ff;
+  --foreground: 0 0% 100%;
+  --muted-foreground: 217 100% 91%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.site ::selection { background: var(--vif); color: #fff; }
+.site :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site .shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4.5rem); }
+.site .display { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: -0.045em; line-height: 1.04; }
+.site .main { font-family: Caveat, cursive; font-weight: 600; line-height: 1; }
+.site .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.4rem; border-radius: 0.75rem; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+.site .btn-solid { background: #0040b0; color: #fff; }
+.site .btn-solid:hover { background: #0e1a33; }
+.site .nuit .btn-solid { background: #fff; color: #0040b0; }
+.site .nuit .btn-solid:hover { background: #cfe6ff; }
+.site .btn-line { border: 1px solid var(--line); background: var(--surface); }
+.site .btn-line:hover { background: var(--ink); color: var(--paper); }
+.site .field { width: 100%; color: var(--ink); font-size: 1rem; outline: none; transition: border-color 0.2s; }
+.site .field::placeholder { color: var(--soft); opacity: 0.85; }
+.site details summary { list-style: none; cursor: pointer; }
+.site details summary::-webkit-details-marker { display: none; }
+.site details[open] summary svg { transform: rotate(45deg); }
+
+/* Menu flottant */
+.site .site-header { top: 0.75rem; border: 0; background: none; pointer-events: none; }
+.site .site-header > div { pointer-events: auto; height: 5rem; width: calc(100% - 2rem); max-width: 77rem; padding-inline: 1.25rem 0.9rem; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgb(14 26 51 / 8%), 0 12px 32px -16px rgb(14 26 51 / 28%); }
+.site .site-header .btn { min-height: 3rem; }
+.site .site-header button { border: 0; }
+
+/* Éventail d'exemples : s'ouvre une fois au chargement */
+.site .eventail { display: flex; justify-content: center; padding-top: 2rem; margin-bottom: -4rem; }
+.site .eventail li { --d: max(var(--i), -1 * var(--i)); flex: none; width: clamp(13rem, 20vw, 17rem); margin-inline: -0.6rem; transform: translateY(calc(var(--d) * var(--d) * 1.15rem)) rotate(calc(var(--i) * 6deg)); animation: eventail 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.site .eventail img { display: block; width: 100%; height: auto; border: 5px solid #fff; border-radius: 1.1rem; box-shadow: 0 24px 48px -24px rgb(14 26 51 / 45%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.site .eventail li:hover { z-index: 1; }
+.site .eventail li:hover img { transform: translateY(-1.25rem); }
+@keyframes eventail { from { opacity: 0; transform: translate(calc(var(--i) * -70%), 5rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .site .eventail li { animation: none; }
+  .site .eventail img { transition: none; }
+}
+
+/* Le formulaire reste clair sur la section bleu nuit */
+.site .nuit .formulaire { --ink: #0e1a33; --soft: #4d5b76; --line: rgb(14 26 51 / 28%); --accent: #0040b0; background: #fff; color: var(--ink); }
+.site .formulaire .field { margin-top: 0.4rem; padding: 0.8rem 0.95rem; border: 1px solid rgb(14 26 51 / 45%); border-radius: 0.65rem; }
+.site .formulaire .field:focus { border-color: #0040b0; box-shadow: 0 0 0 3px rgb(0 136 240 / 25%); }
+.site .formulaire .field option { background: #fff; color: #0e1a33; }
+.site .nuit .formulaire .btn-solid { background: #0040b0; color: #fff; }
+.site .nuit .formulaire .btn-solid:hover { background: #0e1a33; }
+
+/* ── Pages intérieures : habille leurs classes existantes sans toucher aux textes ── */
+.site-page { padding-top: 5.75rem; }
+.site-page [class*="bg-gradient-to-"]:not(.bg-clip-text) { background-image: none; }
+.site-page .bg-clip-text { background-image: none; color: var(--accent); }
+.site-page h1 .bg-clip-text { color: var(--vif); }
+.site-page [class*="bg-card"] { background-color: var(--surface); }
+.site-page :is(h1, h2, h3) { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance; }
+.site-page h1 { max-width: 22ch; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; }
+.site-page h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.14; }
+.site-page h3 { letter-spacing: -0.02em; }
+.site-page .shell p { max-width: 46rem; }
+.site-page .text-center > h1 { margin-inline: auto; }
+.site-page > div > section:nth-child(even):not(.nuit) { background: var(--surface); }
+.site-page > div > section:nth-child(even):not(.nuit) [class*="bg-card"] { background-color: var(--paper); }
+
+/* Titre à gauche, contenu à droite */
+@media (min-width: 1024px) {
+  .site-page .split { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4rem; }
+  .site-page .split > * { grid-column: 2; min-width: 0; }
+  .site-page .split > h2 { grid-column: 1; }
+}
+
+/* Pages légales : titres de section plus discrets */
+.site-page .max-w-3xl h2 { font-size: 1.5rem; }
+
+/* Les libellés longs passent à la ligne sur mobile */
+@media (max-width: 639px) {
+  .site-page a.whitespace-nowrap { height: auto; white-space: normal; text-align: center; padding-block: 0.75rem; }
+}
+.site-page .border.rounded-2xl { background-color: var(--surface); }

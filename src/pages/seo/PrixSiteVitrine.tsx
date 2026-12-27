@@ -19,7 +19,7 @@ export default function PrixSiteVitrine() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
+      <section className="py-20 md:py-28">
         <div className="shell">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full mb-6">
             Guide complet · 2026
@@ -49,10 +49,10 @@ export default function PrixSiteVitrine() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">Vous créez le site vous-même. Gratuit en apparence, mais le résultat est souvent peu professionnel, les fonctionnalités avancées sont payantes, et vous passez des heures dessus sans garantie de résultat.</p>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Peu cher au départ</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ Résultat peu pro</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ Chronophage</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ SEO limité</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Peu cher au départ</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ Résultat peu pro</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ Chronophage</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ SEO limité</span>
                 </div>
               </div>
             </div>
@@ -69,9 +69,9 @@ export default function PrixSiteVitrine() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">Un développeur ou designer indépendant. Qualité très variable selon les profils. Pas de garantie de disponibilité après livraison, et le suivi peut être aléatoire si le freelance est sur d'autres projets.</p>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Prix intermédiaire</span>
-                  <span className="bg-amber-500/10 text-amber-400 px-2 py-1 rounded-full">~ Qualité variable</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ Suivi incertain</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Prix intermédiaire</span>
+                  <span className="bg-amber-500/10 text-amber-800 px-2 py-1 rounded-full">~ Qualité variable</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ Suivi incertain</span>
                 </div>
               </div>
             </div>
@@ -88,10 +88,10 @@ export default function PrixSiteVitrine() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">Spécialisés dans les sites internet pour artisans et TPE, nous proposons un rapport qualité/prix imbattable : design professionnel, SEO local, hébergement et domaine inclus, livraison en 2-3 semaines. Vous payez une fois, vous êtes propriétaire du site.</p>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Rapport Q/P optimal</span>
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ SEO local inclus</span>
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Livraison 2-3 semaines</span>
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Support après livraison</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Rapport Q/P optimal</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ SEO local inclus</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Livraison 2-3 semaines</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Support après livraison</span>
                 </div>
               </div>
             </div>
@@ -108,9 +108,9 @@ export default function PrixSiteVitrine() {
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-3">Pour des projets complexes (e-commerce, applications web, gros sites corporate). Largement surdimensionné pour un site internet d'artisan ou de TPE. Délais souvent longs (2-4 mois) et prix élevés.</p>
                 <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded-full">✓ Haute qualité</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ Prix élevé</span>
-                  <span className="bg-red-500/10 text-red-400 px-2 py-1 rounded-full">✗ Délais longs</span>
+                  <span className="bg-emerald-500/10 text-emerald-800 px-2 py-1 rounded-full">✓ Haute qualité</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ Prix élevé</span>
+                  <span className="bg-red-500/10 text-red-800 px-2 py-1 rounded-full">✗ Délais longs</span>
                 </div>
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function PrixSiteVitrine() {
         ]}
       />
 
-      <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
+      <section className="py-20 nuit !bg-[#0040b0]">
         <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Obtenez votre devis gratuit</h2>
           <p className="text-muted-foreground mb-8">Décrivez votre activité et vos besoins — on vous répond sous 48h avec un devis précis, sans engagement.</p>

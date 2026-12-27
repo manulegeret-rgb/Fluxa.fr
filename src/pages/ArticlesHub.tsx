@@ -180,13 +180,13 @@ export default function ArticlesHub() {
           </>
         )}
 
-        {/* CTA Article Viral */}
+        {/* CTA */}
         <div className={`${T.card} p-8 mt-16 `}>
           <h2 className={`${T.h3} mb-4`}>
-            Calculez Vos Pertes Actuelles
+            Besoin d'un site pour votre activité&nbsp;?
           </h2>
           <p className={T.p}>
-            Découvrez comment un site vitrine professionnel peut transformer votre activité et attirer plus de clients.
+            Jusqu'à 5 pages, hébergement et nom de domaine inclus la première année. À partir de 890&nbsp;€.
           </p>
           <Button asChild size="lg" className="mt-6">
             <Link to="/#pricing">

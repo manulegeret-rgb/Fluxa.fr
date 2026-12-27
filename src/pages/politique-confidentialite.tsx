@@ -159,7 +159,7 @@ const Section: React.FC<{ title: string; id: string; children: React.ReactNode }
 }) => (
   <section id={id} className="max-w-3xl mx-auto mb-10 scroll-mt-24">
     <h2 className="text-2xl font-semibold mb-4">{title}</h2>
-    <div className="prose prose-invert max-w-none">{children}</div>
+    <div className="prose max-w-none">{children}</div>
   </section>
 );
 
@@ -171,9 +171,9 @@ const ListItem: React.FC<{ label: string; value: string }> = ({ label, value }) 
 );
 
 const Table: React.FC<{ headers: string[]; rows: string[][] }> = ({ headers, rows }) => (
-  <div className="overflow-x-auto border border-white/10 rounded-xl">
+  <div className="overflow-x-auto border border-border rounded-xl">
     <table className="w-full text-left text-sm">
-      <thead className="bg-white/5">
+      <thead className="bg-muted">
         <tr>
           {headers.map((h) => (
             <th key={h} className="px-4 py-3 font-semibold">
@@ -184,7 +184,7 @@ const Table: React.FC<{ headers: string[]; rows: string[][] }> = ({ headers, row
       </thead>
       <tbody>
         {rows.map((r, i) => (
-          <tr key={i} className="odd:bg-white/0 even:bg-white/[0.03]">
+          <tr key={i} className="bg-card">
             {r.map((c, j) => (
               <td key={j} className="px-4 py-3 align-top whitespace-pre-wrap">
                 {c}
@@ -207,7 +207,7 @@ const PrivacyPolicy: React.FC = () => {
   const c = CONFIG;
 
   return (
-    <main className="px-6 md:px-8 py-12 text-gray-100">
+    <main className="px-6 md:px-8 py-12">
       {/* SEO optimisé */}
       <PageSEO
         title="Politique de confidentialité · Fluxa"

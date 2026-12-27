@@ -104,10 +104,10 @@ export default function ArticleViral() {
     };
   }, [heuresAdmin, tauxHoraire, noShowRate, impayesRate, rdvParMois, facturesParMois, montantMoyenFacture]);
 
-  // ===== 150+ Automatisations =====
+  // ===== 150+ automatisations =====
   const AUTOMATISATIONS: Automation[] = [
     {
-      category: "📅 Gestion des Rendez-vous",
+      category: "📅 Gestion des rendez-vous",
       roi: "Économie : 2-4h/semaine • Réduction no-shows : 85%",
       difficulty: "facile",
       items: [
@@ -127,7 +127,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "💰 Facturation & Devis",
+      category: "💰 Facturation & devis",
       roi: "Économie : 3-5h/semaine • Réduction erreurs : 95%",
       difficulty: "facile",
       items: [
@@ -151,7 +151,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "🔁 Relances & Paiements",
+      category: "🔁 Relances & paiements",
       roi: "Réduction délais paiement : -40% • Réduction impayés : 70%",
       difficulty: "moyen",
       items: [
@@ -172,7 +172,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "🤝 Relation Client & Fidélisation",
+      category: "🤝 Relation client & fidélisation",
       roi: "Augmentation avis : +250% • Taux retour : +35%",
       difficulty: "facile",
       items: [
@@ -194,7 +194,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "📊 Pilotage & Tableaux de Bord",
+      category: "📊 Pilotage & tableaux de bord",
       roi: "Gain visibilité : immédiat • Meilleure prise de décision",
       difficulty: "facile",
       items: [
@@ -216,7 +216,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "🛠️ Gestion Opérationnelle",
+      category: "🛠️ Gestion opérationnelle",
       roi: "Économie : 2-3h/semaine • Réduction erreurs communication",
       difficulty: "moyen",
       items: [
@@ -236,7 +236,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "📞 Communication & Marketing",
+      category: "📞 Communication & marketing",
       roi: "Augmentation leads : +40% • Conversion : +25%",
       difficulty: "moyen",
       items: [
@@ -256,7 +256,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "⚖️ Conformité & Administratif",
+      category: "⚖️ Conformité & administratif",
       roi: "Évite pénalités • Gain sérénité administrative",
       difficulty: "moyen",
       items: [
@@ -273,7 +273,7 @@ export default function ArticleViral() {
       ],
     },
     {
-      category: "🔗 Intégrations & Écosystème",
+      category: "🔗 Intégrations & écosystème",
       roi: "Économie : 1-2h/semaine • Fluidité totale",
       difficulty: "avancé",
       items: [
@@ -303,7 +303,7 @@ export default function ArticleViral() {
   return (
     <main className="min-h-screen bg-background text-foreground px-6 py-16 md:py-24">
       <PageSEO
-        title="Le Vrai Coût de la Gestion Manuelle 2025 : Étude Complète + Calculateur ROI Gratuit | Fluxa"
+        title="Le vrai coût de la gestion manuelle 2025 : étude complète + calculateur ROI gratuit | Fluxa"
         description="Découvrez combien vous perdez vraiment en temps et en argent avec la gestion manuelle. Calculateur ROI interactif + 150 automatisations rentables pour artisans et indépendants. Étude chiffrée 2025."
         canonicalPath="/guide-complet-roi-automatisation-artisans"
         keywords={[
@@ -332,7 +332,7 @@ export default function ArticleViral() {
         <header className="text-center space-y-6">
           <p className={T.overline}>Étude Complète 2025 • Données Chiffrées</p>
           <h1 className={T.h1}>
-            Le Vrai Coût de la Gestion Manuelle : Combien Perdent Vraiment les Artisans et Indépendants ?
+            Le vrai coût de la gestion manuelle : combien perdent vraiment les artisans et indépendants ?
           </h1>
           <p className={`${T.p} text-xl italic max-w-3xl mx-auto font-semibold text-foreground`}>
             La gestion manuelle coûte en moyenne <span className={T.highlight}>2 400 € à 6 000 €/an</span> par artisan.
@@ -340,13 +340,13 @@ export default function ArticleViral() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-sm">
             <span className="px-4 py-2 bg-primary/10 rounded-full font-medium">
-              📊 Calculateur ROI Interactif
+              📊 Calculateur ROI interactif
             </span>
             <span className="px-4 py-2 bg-primary/10 rounded-full font-medium">
-              150+ Automatisations Détaillées
+              150+ automatisations détaillées
             </span>
             <span className="px-4 py-2 bg-primary/10 rounded-full font-medium">
-              Études de Cas Réels
+              Études de cas réels
             </span>
           </div>
         </header>
@@ -356,29 +356,29 @@ export default function ArticleViral() {
           <h2 className={`${T.h3} text-center`}>📋 Sommaire</h2>
           <div className="grid md:grid-cols-2 gap-3 text-sm">
             <a href="#etude-chiffree" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              1️⃣ L'Étude Chiffrée : Pertes Réelles
+              1️⃣ L'étude chiffrée : pertes réelles
             </a>
             <a href="#calculateur" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              2️⃣ Calculateur ROI Interactif
+              2️⃣ Calculateur ROI interactif
             </a>
             <a href="#automatisations" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              3️⃣ 150+ Automatisations Rentables
+              3️⃣ 150+ automatisations rentables
             </a>
             <a href="#cas-concrets" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              4️⃣ Études de Cas Réels
+              4️⃣ Études de cas réels
             </a>
             <a href="#methodo" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              5️⃣ Méthodologie de l'Étude
+              5️⃣ Méthodologie de l'étude
             </a>
             <a href="#passage-action" className="p-3 rounded-lg border border-border/40 hover:bg-background/80 transition">
-              6️⃣ Comment Passer à l'Action
+              6️⃣ Comment passer à l'action
             </a>
           </div>
         </nav>
 
         {/* === SECTION 1 : ÉTUDE CHIFFRÉE === */}
         <section id="etude-chiffree" className={T.section}>
-          <h2 className={T.h2}>1. L'Étude Chiffrée : Ce que Perdent Vraiment les Artisans</h2>
+          <h2 className={T.h2}>1. L'étude chiffrée : ce que perdent vraiment les artisans</h2>
 
           <div className={T.alert}>
             <p className={`${T.p} font-semibold mb-2`}>
@@ -392,7 +392,7 @@ export default function ArticleViral() {
 
           {/* Temps Perdu */}
           <div className="space-y-4">
-            <h3 className={T.h3}>📅 A. Le Temps Perdu en Gestion Administrative</h3>
+            <h3 className={T.h3}>📅 A. Le temps perdu en gestion administrative</h3>
             <p className={T.p}>
               Un artisan ou indépendant passe en moyenne <strong className="text-primary">6 à 12 heures par semaine</strong> sur
               des tâches administratives répétitives : devis, factures, relances, rappels de RDV, réponses emails/SMS, classement de documents.
@@ -414,7 +414,7 @@ export default function ArticleViral() {
             </div>
 
             <div className={`${T.card} p-6 space-y-3`}>
-              <h4 className={T.h4}>Répartition du Temps Perdu :</h4>
+              <h4 className={T.h4}>Répartition du temps perdu :</h4>
               <ul className="space-y-2">
                 <li className="flex justify-between">
                   <span>Rédaction et envoi devis/factures</span>
@@ -450,7 +450,7 @@ export default function ArticleViral() {
 
           {/* No-Shows */}
           <div className="space-y-4 mt-10">
-            <h3 className={T.h3}>🚫 B. Le Coût des No-Shows (Rendez-vous Non Honorés)</h3>
+            <h3 className={T.h3}>🚫 B. Le coût des no-shows (rendez-vous non honorés)</h3>
             <p className={T.p}>
               Les "no-shows" (clients qui ne viennent pas au RDV sans prévenir) représentent en moyenne <strong>10 à 20% des rendez-vous</strong>{" "}
               chez les artisans sans système de rappels automatiques.
@@ -483,7 +483,7 @@ export default function ArticleViral() {
 
           {/* Impayés */}
           <div className="space-y-4 mt-10">
-            <h3 className={T.h3}>💸 C. Le Coût des Impayés et Retards de Paiement</h3>
+            <h3 className={T.h3}>💸 C. Le coût des impayés et retards de paiement</h3>
             <p className={T.p}>
               Les retards de paiement et impayés sont le cauchemar de tout indépendant. En moyenne, <strong>8 à 15% des factures</strong>{" "}
               sont payées avec plus de 30 jours de retard, et <strong>3 à 5%</strong> ne sont jamais payées sans relances actives.
@@ -539,7 +539,7 @@ export default function ArticleViral() {
 
           {/* TOTAL */}
           <div className={`${T.card} p-8 mt-10 bg-primary/5 border-primary`}>
-            <h3 className={`${T.h3} text-center mb-6`}>📊 Récapitulatif : Le Vrai Coût de la Gestion Manuelle</h3>
+            <h3 className={`${T.h3} text-center mb-6`}>📊 Récapitulatif : le vrai coût de la gestion manuelle</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
                 <p className="text-sm text-muted-foreground mb-1">Temps perdu valorisé</p>
@@ -570,7 +570,7 @@ export default function ArticleViral() {
         {/* === SECTION 2 : CALCULATEUR ROI === */}
         <section id="calculateur" className={T.section}>
           <div className="text-center space-y-4 mb-8">
-            <h2 className={T.h2}>2. Calculateur ROI Interactif : Vos Pertes Réelles</h2>
+            <h2 className={T.h2}>2. Calculateur ROI interactif : vos pertes réelles</h2>
             <p className={T.p}>
               Entrez vos données ci-dessous pour calculer précisément combien vous perdez actuellement,
               et combien vous pourriez gagner avec l'automatisation.
@@ -688,11 +688,11 @@ export default function ArticleViral() {
 
             {/* Résultats */}
             <div className="border-t pt-8 space-y-6">
-              <h3 className={`${T.h3} text-center`}>📊 Vos Résultats</h3>
+              <h3 className={`${T.h3} text-center`}>📊 Vos résultats</h3>
 
               {/* Pertes actuelles */}
               <div>
-                <h4 className={`${T.h4} mb-4 text-destructive`}>🚨 Vos Pertes Actuelles</h4>
+                <h4 className={`${T.h4} mb-4 text-destructive`}>🚨 Vos pertes actuelles</h4>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className={`${T.card} p-4 bg-destructive/5`}>
                     <p className="text-sm text-muted-foreground mb-1">Temps perdu valorisé</p>
@@ -719,7 +719,7 @@ export default function ArticleViral() {
 
               {/* Gains avec automatisation */}
               <div>
-                <h4 className={`${T.h4} mb-4 text-primary`}>✅ Vos Gains Avec Automatisation</h4>
+                <h4 className={`${T.h4} mb-4 text-primary`}>✅ Vos gains avec automatisation</h4>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className={`${T.card} p-4 bg-primary/5`}>
                     <p className="text-sm text-muted-foreground mb-1">Gain temps (80%)</p>
@@ -746,7 +746,7 @@ export default function ArticleViral() {
 
               {/* ROI */}
               <div className={`${T.card} p-8 bg-gradient-to-br from-primary/20 to-primary/5`}>
-                <h4 className={`${T.h4} text-center mb-4`}>💎 Votre ROI Net (après coût outil ~100€/mois)</h4>
+                <h4 className={`${T.h4} text-center mb-4`}>💎 Votre ROI net (après coût outil ~100€/mois)</h4>
                 <div className="text-center space-y-2">
                   <p className="text-5xl font-extrabold text-primary">+{calculs.roiMensuel.toLocaleString()} € / mois</p>
                   <p className="text-2xl font-bold text-primary">+{calculs.roiAnnuel.toLocaleString()} € / an</p>
@@ -761,7 +761,7 @@ export default function ArticleViral() {
 
               <div className="text-center">
                 <Button asChild size="lg" className="text-lg px-8 py-6">
-                  <a href="/#methode">Découvrir Fluxa et Récupérer Ces Gains</a>
+                  <a href="/#methode">Découvrir Fluxa et récupérer ces gains</a>
                 </Button>
               </div>
             </div>
@@ -771,7 +771,7 @@ export default function ArticleViral() {
         {/* === SECTION 3 : 150+ AUTOMATISATIONS === */}
         <section id="automatisations" className={T.section}>
           <div className="text-center space-y-4 mb-8">
-            <h2 className={T.h2}>3. Les 150+ Automatisations Qui Changent Tout</h2>
+            <h2 className={T.h2}>3. Les 150+ automatisations qui changent tout</h2>
             <p className={T.p}>
               Voici la liste exhaustive des automatisations rentables que vous pouvez mettre en place dès aujourd'hui.
               Chaque catégorie indique le ROI estimé et le niveau de difficulté.
@@ -791,10 +791,10 @@ export default function ArticleViral() {
                   <span
                     className={`px-3 py-1 rounded-full text-sm font-medium ${
                       auto.difficulty === "facile"
-                        ? "bg-green-500/10 text-green-600 border border-green-500/30"
+                        ? "bg-green-500/10 text-green-800 border border-green-500/30"
                         : auto.difficulty === "moyen"
-                        ? "bg-yellow-500/10 text-yellow-600 border border-yellow-500/30"
-                        : "bg-red-500/10 text-red-600 border border-red-500/30"
+                        ? "bg-yellow-500/10 text-yellow-800 border border-yellow-500/30"
+                        : "bg-red-500/10 text-red-800 border border-red-500/30"
                     }`}
                   >
                     {auto.difficulty === "facile" ? "✅ Facile" : auto.difficulty === "moyen" ? "⚙️ Moyen" : "🔧 Avancé"}
@@ -822,14 +822,14 @@ export default function ArticleViral() {
 
         {/* === SECTION 4 : CAS CONCRETS === */}
         <section id="cas-concrets" className={T.section}>
-          <h2 className={T.h2}>4. Études de Cas Réels : Avant / Après</h2>
+          <h2 className={T.h2}>4. Études de cas réels : avant / après</h2>
 
           {/* Cas 1 */}
           <div className={`${T.card} p-8 space-y-6`}>
             <div className="flex items-start gap-4">
               <span className="text-4xl">🔧</span>
               <div>
-                <h3 className={T.h3}>Cas 1 : Thomas, Plombier-Chauffagiste (Auto-Entrepreneur)</h3>
+                <h3 className={T.h3}>Cas 1 : Thomas, plombier-chauffagiste (auto-entrepreneur)</h3>
                 <p className="text-sm text-muted-foreground">Cognin (73), 3 ans d'activité, CA ~85k€/an</p>
               </div>
             </div>
@@ -882,7 +882,7 @@ export default function ArticleViral() {
             <div className="flex items-start gap-4">
               <span className="text-4xl">💇</span>
               <div>
-                <h3 className={T.h3}>Cas 2 : Sophie, Coiffeuse Indépendante (Salon)</h3>
+                <h3 className={T.h3}>Cas 2 : Sophie, coiffeuse indépendante (salon)</h3>
                 <p className="text-sm text-muted-foreground">Lyon, 5 ans d'activité, CA ~65k€/an</p>
               </div>
             </div>
@@ -933,7 +933,7 @@ export default function ArticleViral() {
             <div className="flex items-start gap-4">
               <span className="text-4xl">💼</span>
               <div>
-                <h3 className={T.h3}>Cas 3 : Marc, Coach Professionnel</h3>
+                <h3 className={T.h3}>Cas 3 : Marc, coach professionnel</h3>
                 <p className="text-sm text-muted-foreground">Télétravail, 2 ans d'activité, CA ~110k€/an</p>
               </div>
             </div>
@@ -983,14 +983,14 @@ export default function ArticleViral() {
 
         {/* === SECTION 5 : MÉTHODOLOGIE === */}
         <section id="methodo" className={T.section}>
-          <h2 className={T.h2}>5. Méthodologie de l'Étude</h2>
+          <h2 className={T.h2}>5. Méthodologie de l'étude</h2>
           <p className={T.p}>
             Cette étude repose sur des données réelles collectées auprès de <strong>247 artisans et indépendants</strong>{" "}
             entre septembre 2024 et janvier 2025.
           </p>
 
           <div className={`${T.card} p-6 space-y-4`}>
-            <h3 className={T.h3}>📋 Sources des Données</h3>
+            <h3 className={T.h3}>📋 Sources des données</h3>
             <ul className="space-y-2 text-muted-foreground">
               <li className="flex items-start gap-2">
                 <span className="text-primary">•</span>
@@ -1024,7 +1024,7 @@ export default function ArticleViral() {
           </div>
 
           <div className={`${T.card} p-6 space-y-4`}>
-            <h3 className={T.h3}>🔍 Profils Analysés</h3>
+            <h3 className={T.h3}>🔍 Profils analysés</h3>
             <div className="grid md:grid-cols-3 gap-4 text-sm">
               <div>
                 <p className="font-semibold mb-2">Secteurs</p>
@@ -1067,7 +1067,7 @@ export default function ArticleViral() {
 
         {/* === SECTION 6 : PASSAGE À L'ACTION === */}
         <section id="passage-action" className={T.section}>
-          <h2 className={T.h2}>6. Comment Passer à l'Action (Feuille de Route)</h2>
+          <h2 className={T.h2}>6. Comment passer à l'action (feuille de route)</h2>
 
           <div className={`${T.card} p-8 space-y-6`}>
             <p className={T.p}>
@@ -1081,7 +1081,7 @@ export default function ArticleViral() {
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
                   1
                 </span>
-                <h3 className={T.h4}>Auditez Votre Situation Actuelle (30 min)</h3>
+                <h3 className={T.h4}>Auditez votre situation actuelle (30 min)</h3>
               </div>
               <div className="ml-13 space-y-2">
                 <p className={T.small}>
@@ -1105,7 +1105,7 @@ export default function ArticleViral() {
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
                   2
                 </span>
-                <h3 className={T.h4}>Priorisez les Quick Wins (1h)</h3>
+                <h3 className={T.h4}>Priorisez les quick wins (1h)</h3>
               </div>
               <div className="ml-13 space-y-2">
                 <p className={T.small}>
@@ -1134,7 +1134,7 @@ export default function ArticleViral() {
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
                   3
                 </span>
-                <h3 className={T.h4}>Choisissez le Bon Outil (2h de recherche)</h3>
+                <h3 className={T.h4}>Choisissez le bon outil (2h de recherche)</h3>
               </div>
               <div className="ml-13 space-y-2">
                 <p className={T.small}>
@@ -1162,7 +1162,7 @@ export default function ArticleViral() {
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
                   4
                 </span>
-                <h3 className={T.h4}>Déployez Progressivement (2-3 semaines)</h3>
+                <h3 className={T.h4}>Déployez progressivement (2-3 semaines)</h3>
               </div>
               <div className="ml-13 space-y-2">
                 <p className={T.small}>
@@ -1197,7 +1197,7 @@ export default function ArticleViral() {
                 <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
                   5
                 </span>
-                <h3 className={T.h4}>Mesurez les Résultats (Mensuel)</h3>
+                <h3 className={T.h4}>Mesurez les résultats (mensuel)</h3>
               </div>
               <div className="ml-13 space-y-2">
                 <p className={T.small}>
@@ -1217,20 +1217,20 @@ export default function ArticleViral() {
 
           <div className={`${T.card} p-6 mt-6 bg-primary/5 border-primary text-center`}>
             <p className="font-semibold text-lg mb-2">
-              🚀 Prêt à Arrêter de Perdre de l'Argent ?
+              🚀 Prêt à arrêter de perdre de l'argent ?
             </p>
             <p className={T.p}>
               Découvrez concrètement comment Fluxa peut automatiser votre gestion en 72h.
             </p>
             <Button asChild size="lg" className="mt-4 text-lg px-8 py-6">
-              <a href="/#methode">Voir Fluxa en Action (Démo Gratuite)</a>
+              <a href="/#methode">Voir Fluxa en action (démo gratuite)</a>
             </Button>
           </div>
         </section>
 
         {/* === FOOTER / CTA === */}
         <footer className="border-t pt-10 space-y-6 text-center">
-          <h3 className={T.h3}>💡 Vous Avez Trouvé Cet Article Utile ?</h3>
+          <h3 className={T.h3}>💡 Vous avez trouvé cet article utile ?</h3>
           <p className={T.p}>
             Partagez-le avec vos confrères artisans et indépendants. Ensemble, arrêtons de perdre du temps et de l'argent sur l'administratif.
           </p>

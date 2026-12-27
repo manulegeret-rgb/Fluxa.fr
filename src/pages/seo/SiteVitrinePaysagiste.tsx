@@ -30,9 +30,9 @@ export default function SiteVitrinePaysagiste() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
+      <section className="py-20 md:py-28">
         <div className="shell">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full mb-6">
             🌿 Spécial paysagistes & jardiniers
           </div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
@@ -67,7 +67,7 @@ export default function SiteVitrinePaysagiste() {
               { title: "Formulaire de devis rapide", text: "Un formulaire avec description du jardin et coordonnées — vous recevez des demandes de devis qualifiées." },
             ].map((item, i) => (
               <div key={i} className="rounded-xl border border-border/60 bg-card/40 p-5">
-                <h3 className="font-semibold mb-2 flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />{item.title}</h3>
+                <h3 className="font-semibold mb-2 flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
               </div>
             ))}
@@ -103,7 +103,7 @@ export default function SiteVitrinePaysagiste() {
         ]}
       />
 
-      <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
+      <section className="py-20 nuit !bg-[#0040b0]">
         <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Montrez votre travail, trouvez de nouveaux clients</h2>
           <p className="text-muted-foreground mb-8">Un devis gratuit, une réponse sous 48h. On crée votre site internet à partir de vos photos et vos services.</p>

@@ -50,7 +50,7 @@ export default function SeoFaq({ items }: { items: FaqItem[] }) {
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold hover:bg-white/[0.02] transition-colors"
+                  className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 font-semibold hover:text-primary transition-colors"
                   aria-expanded={isOpen}
                 >
                   <span>{item.q}</span>

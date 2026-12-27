@@ -2,14 +2,9 @@ import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { NAV, useAnchorBase } from "./nav";
 
 const FOOTER_PAGES = [
-  { href: "/articles", label: "Blog & conseils" },
-  { href: "/creation-site-vitrine-artisan-chambery", label: "Site internet Chambéry" },
-  { href: "/creation-site-internet-aix-les-bains", label: "Site internet Aix-les-Bains" },
-  { href: "/creation-site-internet-la-motte-servolex", label: "Site internet La Motte-Servolex" },
-  { href: "/creation-site-internet-le-bourget-du-lac", label: "Site internet Le Bourget-du-Lac" },
-  { href: "/creation-site-vitrine-plombier", label: "Site internet plombier" },
-  { href: "/creation-site-vitrine-electricien", label: "Site internet électricien" },
-  { href: "/creation-site-vitrine-paysagiste", label: "Site internet paysagiste" },
+  { href: "/articles", label: "Blog et conseils" },
+  { href: "/prix-site-vitrine-2026", label: "Prix d'un site internet" },
+  { href: "/ressources", label: "Villes et métiers" },
 ];
 
 const SOCIALS = [
@@ -39,7 +34,7 @@ export function SiteFooter() {
           <div className="col-span-2">
             <h3 className="mb-4 font-semibold">Suivez-nous</h3>
             <div className="flex gap-2">
-              {SOCIALS.map(({ href, label, Icon }) => <a key={href} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid size-11 place-items-center border border-[var(--line)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--paper)]"><Icon size={17} /></a>)}
+              {SOCIALS.map(({ href, label, Icon }) => <a key={href} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid size-11 place-items-center rounded-xl border border-[var(--line)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--paper)]"><Icon size={17} /></a>)}
             </div>
           </div>
         </div>

@@ -30,9 +30,9 @@ export default function SiteVitrineElectricien() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[hsl(217_40%_6%)] to-background">
+      <section className="py-20 md:py-28">
         <div className="shell">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-800 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full mb-6">
             <Zap className="w-3.5 h-3.5" /> Spécial électriciens & installateurs
           </div>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
@@ -101,7 +101,7 @@ export default function SiteVitrineElectricien() {
         ]}
       />
 
-      <section className="py-20 bg-gradient-to-b from-background to-[hsl(217_40%_6%)]">
+      <section className="py-20 nuit !bg-[#0040b0]">
         <div className="shell">
           <h2 className="text-3xl font-bold mb-4">Lancez votre présence en ligne dès maintenant</h2>
           <p className="text-muted-foreground mb-8">Devis gratuit sous 48h, sans engagement. On adapte le site à votre activité et votre zone d'intervention.</p>

@@ -1,9 +1,29 @@
 import { useEffect } from "react";
 
+const PAGES_LOCALES = [
+  {
+    title: "Autour de Chambéry",
+    links: [
+      { href: "/creation-site-vitrine-artisan-chambery", label: "Site internet à Chambéry" },
+      { href: "/creation-site-internet-aix-les-bains", label: "Site internet à Aix-les-Bains" },
+      { href: "/creation-site-internet-la-motte-servolex", label: "Site internet à La Motte-Servolex" },
+      { href: "/creation-site-internet-le-bourget-du-lac", label: "Site internet au Bourget-du-Lac" },
+    ],
+  },
+  {
+    title: "Par métier",
+    links: [
+      { href: "/creation-site-vitrine-plombier", label: "Site internet de plombier" },
+      { href: "/creation-site-vitrine-electricien", label: "Site internet d'électricien" },
+      { href: "/creation-site-vitrine-paysagiste", label: "Site internet de paysagiste" },
+    ],
+  },
+];
+
 export default function Ressources() {
   // === SEO par route ===
   useEffect(() => {
-    document.title = "Ressources : Conseils & Astuces Web | Fluxa";
+    document.title = "Ressources : conseils et astuces web | Fluxa";
 
     const ensureMeta = (name: string, content: string) => {
       let tag = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -115,7 +135,20 @@ export default function Ressources() {
           </div>
         </div>
 
-        {/* Maillage interne light */}
+        {/* Pages locales et métiers : seul point d'entrée depuis le pied de page, à garder pour le maillage */}
+        <div className="mt-16 grid gap-10 md:grid-cols-2">
+          {PAGES_LOCALES.map((g) => (
+            <div key={g.title}>
+              <h2>{g.title}</h2>
+              <ul className="mt-5 border-t">
+                {g.links.map((l) => (
+                  <li key={l.href} className="border-b"><a href={l.href} className="block py-3 text-lg hover:text-primary">{l.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
           <a href="/#methode" className="underline underline-offset-4">Comment ça marche</a>
           <a href="/#pricing" className="underline underline-offset-4">Découvrir les formules</a>
