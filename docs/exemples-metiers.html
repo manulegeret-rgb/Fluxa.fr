@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Exemples de sites par métier (fictifs)</title>
+<!-- Source des visuels src/assets/exemples/*.webp (chaque .c = 600x800, capturé tel quel). Entreprises fictives. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:opsz,wght@9..144,400..700&family=Unbounded:wght@400..800&family=Gloock&family=Figtree:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{display:flex;gap:20px;font-family:Figtree}
+.c{position:relative;width:600px;height:800px;overflow:hidden;flex:none}
+.c svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:34px 38px;font-size:20px;font-weight:600}
+nav b{font-size:25px}nav i{font-style:normal;display:flex;gap:22px}
+h1{position:absolute;z-index:2;font-weight:400}
+.cta{position:absolute;z-index:2;padding:19px 30px;font-size:21px;font-weight:700}
+</style>
+<div class="c" id="paysagiste" style="background:#dfe8cc;color:#1d3a24">
+ <nav><b style="font-family:'Young Serif'">Jardins Valmont</b><i><span>Créations</span><span>Contact</span></i></nav>
+ <h1 style="font:400 82px/.98 'Young Serif';left:38px;top:118px;letter-spacing:-2px">Un jardin<br>à vivre toute<br>l'année.</h1>
+ <svg viewBox="0 0 600 800"><g id="jardin"></g></svg>
+ <span class="cta" style="left:38px;bottom:38px;background:#1d3a24;color:#dfe8cc;border-radius:40px">Imaginer mon jardin</span></div>
+<div class="c" id="plombier" style="background:#ffd23f;color:#11224d">
+ <nav><b style="font-family:Archivo;font-stretch:125%;font-weight:900">LACOMBE</b><i><span>Dépannage</span><span>Devis</span></i></nav>
+ <h1 style="font:900 112px/.86 Archivo;font-stretch:72%;left:36px;top:118px;letter-spacing:-3px">UNE FUITE&nbsp;?<br>ON ARRIVE.</h1>
+ <svg viewBox="0 0 600 800" fill="none"><g stroke="#11224d" stroke-width="74" stroke-linejoin="round"><path d="M-40 455H250a70 70 0 0 1 70 70v60a70 70 0 0 0 70 70H650"/></g><g stroke="#ffd23f" stroke-width="7" opacity=".9"><path d="M-40 440H250a85 85 0 0 1 85 85v60a55 55 0 0 0 55 55H650"/></g><g fill="#11224d"><rect x="150" y="402" width="36" height="106" rx="6"/><rect x="450" y="602" width="36" height="106" rx="6"/></g><circle cx="320" cy="555" r="50" fill="#e8472b" stroke="#ffd23f" stroke-width="9"/><path d="M320 522v66M287 555h66" stroke="#ffd23f" stroke-width="13" stroke-linecap="round"/></svg>
+ <span class="cta" style="left:38px;bottom:38px;background:#e8472b;color:#fff">Demander un passage</span></div>
+<div class="c" id="menuisier" style="background:#24150c;color:#f3e6d3">
+ <svg viewBox="0 0 600 800" fill="none" stroke="#c8863c"><g id="bois"></g></svg>
+ <nav><b style="font-family:Fraunces;font-weight:600">Berthet</b><i><span>Réalisations</span><span>L'atelier</span></i></nav>
+ <h1 style="font:500 100px/.93 Fraunces;left:38px;top:122px;letter-spacing:-4px">Le bois,<br>à vos<br>mesures.</h1>
+ <span class="cta" style="left:38px;bottom:38px;background:#d8934a;color:#24150c;border-radius:4px">Parler de mon projet</span></div>
+<div class="c" id="electricien" style="background:#f0512d;color:#fff4e6">
+ <svg viewBox="0 0 600 800"><path d="M430 0V400" stroke="#2a0d2e" stroke-width="7"/><path d="M430 392c-24 0-32 16-32 34h64c0-18-8-34-32-34z" fill="#2a0d2e"/><path d="M260 575a170 150 0 0 1 340 0z" fill="#2a0d2e"/><path d="M260 575 90 800H770L600 575z" fill="#ffc24b"/><circle cx="430" cy="577" r="46" fill="#fff4e6"/></svg>
+ <nav><b style="font-family:Unbounded;font-weight:700;font-size:22px">roche élec</b><i><span>Services</span></i></nav>
+ <h1 style="font:600 56px/1.08 Unbounded;left:38px;top:122px;letter-spacing:-3px">Chez vous,<br>tout<br>s'allume.</h1>
+ <span class="cta" style="left:38px;bottom:38px;background:#2a0d2e;color:#fff4e6;border-radius:14px">Mon devis</span></div>
+<div class="c" id="boulanger" style="background:#f6d9d5;color:#7a1f2b">
+ <nav><b style="font-family:Gloock;font-weight:400;font-size:29px">Maison Aubin</b><i><span>Nos pains</span><span>Venir</span></i></nav>
+ <h1 style="font:400 112px/.9 Gloock;left:38px;top:116px;letter-spacing:-3px">Cuit<br>ce matin.</h1>
+ <svg viewBox="0 0 600 800"><g transform="rotate(-24 330 560)"><rect x="20" y="425" width="650" height="112" rx="56" fill="#c97a3a"/><rect x="-30" y="565" width="650" height="112" rx="56" fill="#e09a52"/><g stroke="#f9dfb4" stroke-width="15" stroke-linecap="round"><path d="M100 510l62-54M205 510l62-54M310 510l62-54M415 510l62-54M520 510l62-54M55 650l62-54M160 650l62-54M265 650l62-54M370 650l62-54M475 650l62-54"/></g></g></svg>
+ <span class="cta" style="left:38px;bottom:38px;background:#7a1f2b;color:#f6d9d5;border-radius:40px">Réserver mon pain</span></div>
+<script>
+let o="";for(let r=14;r<560;r+=13+(r*7%9)){let d="";for(let a=0;a<=72;a++){const t=a*Math.PI/36,k=r*(1+.05*Math.sin(t*3+r/90)+.035*Math.sin(t*5-r/60));d+=(a?"L":"M")+(430+k*Math.cos(t)).toFixed(1)+" "+(590+k*.92*Math.sin(t)).toFixed(1)}o+=`<path d="${d}Z" stroke-width="${2+(r*3%5)}" opacity="${(.85-r/750).toFixed(2)}"/>`}
+bois.innerHTML=o+'<path d="M430 590 640 470" stroke="#24150c" stroke-width="7"/>';
+const tree=(x,y,r,c,c2)=>{let s="";for(let i=0;i<11;i++){const t=i*Math.PI*2/11;s+=`<circle cx="${x+r*.72*Math.cos(t)}" cy="${y+r*.72*Math.sin(t)}" r="${r*.34}" fill="${c}"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.78}" fill="${c}"/><circle cx="${x-r*.15}" cy="${y-r*.15}" r="${r*.4}" fill="${c2}"/>`};
+jardin.innerHTML='<path d="M0 520C140 420 260 500 380 440S560 400 600 410V800H0Z" fill="#a9c47f"/><path d="M640 560C480 540 470 640 340 650S180 760 200 840" fill="none" stroke="#f3ead2" stroke-width="58"/><ellipse cx="180" cy="590" rx="92" ry="52" fill="#7fb4b8"/><ellipse cx="172" cy="582" rx="58" ry="28" fill="#a5cfd0"/>'+tree(500,480,64,"#2f6b3a","#4c8b4d")+tree(385,540,42,"#d9773f","#eb9a5c")+tree(520,700,78,"#1f5130","#357a41")+tree(60,510,38,"#4c8b4d","#79ad62")+tree(300,480,28,"#4c8b4d","#79ad62")+tree(400,745,34,"#d9773f","#eb9a5c");
+</script>
