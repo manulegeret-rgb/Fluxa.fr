@@ -12,7 +12,7 @@ import paysagiste from "@/assets/exemples/paysagiste.webp";
 import plombier from "@/assets/exemples/plombier.webp";
 import menuisier from "@/assets/exemples/menuisier.webp";
 import electricien from "@/assets/exemples/electricien.webp";
-import boulanger from "@/assets/exemples/boulanger.webp";
+import architecte from "@/assets/exemples/architecte.webp";
 
 // Articles mis en avant sur la home (fort intérêt SEO / questions clients fréquentes).
 // Maillage interne : la home (page la plus autoritaire) transmet du jus au blog.
@@ -46,11 +46,11 @@ const FAQ_DATA = [
 ];
 
 const EXEMPLES = [
-  { src: paysagiste, alt: "Exemple de site pour un paysagiste" },
-  { src: plombier, alt: "Exemple de site pour un plombier" },
   { src: menuisier, alt: "Exemple de site pour un menuisier" },
+  { src: plombier, alt: "Exemple de site pour un plombier" },
+  { src: architecte, alt: "Exemple de site pour une architecte d'intérieur" },
   { src: electricien, alt: "Exemple de site pour un électricien" },
-  { src: boulanger, alt: "Exemple de site pour une boulangerie" },
+  { src: paysagiste, alt: "Exemple de site pour un paysagiste" },
 ];
 
 const STEPS = [
@@ -158,7 +158,7 @@ const Index = () => {
           </div>
           <ul className="eventail" aria-label="Exemples de sites par métier">
             {EXEMPLES.map((e, i) => (
-              <li key={e.src} style={{ "--i": i - 2 } as CSSProperties}><img src={e.src} alt={e.alt} width={600} height={800} /></li>
+              <li key={e.src} style={{ "--i": i - 2 } as CSSProperties}><img src={e.src} alt={e.alt} width={720} height={960} /></li>
             ))}
           </ul>
         </section>

@@ -50,7 +50,7 @@
 .site .site-header button { border: 0; }
 
 /* Éventail d'exemples : s'ouvre une fois au chargement */
-.site .eventail { display: flex; justify-content: center; padding-top: 2rem; margin-bottom: -4rem; }
+.site .eventail { display: flex; justify-content: center; padding-top: 2rem; margin-bottom: -1.5rem; }
 .site .eventail li { --d: max(var(--i), -1 * var(--i)); flex: none; width: clamp(13rem, 20vw, 17rem); margin-inline: -0.6rem; transform: translateY(calc(var(--d) * var(--d) * 1.15rem)) rotate(calc(var(--i) * 6deg)); animation: eventail 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 .site .eventail img { display: block; width: 100%; height: auto; border: 5px solid #fff; border-radius: 1.1rem; box-shadow: 0 24px 48px -24px rgb(14 26 51 / 45%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .site .eventail li:hover { z-index: 1; }
