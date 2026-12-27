@@ -128,7 +128,7 @@ export default function SiteInternetLeBourgetDuLac() {
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Shield className="w-4 h-4 text-emerald-800" />
-            Satisfaction garantie · Propriété totale du code · Support inclus
+            Propriété totale du code · Support inclus
           </div>
         </div>
       </section>

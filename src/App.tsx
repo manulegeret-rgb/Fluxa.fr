@@ -17,7 +17,6 @@ import CGV from "./pages/CGV";
 import Ressources from "./pages/Ressources/Ressources";
 import ArticlesHub from "./pages/ArticlesHub";
 import ArticleDetail from "./pages/ArticleDetail";
-import ArticleViral from "./pages/ArticleViral";
 import Merci from "./pages/Merci";
 import MaquetteExemple from "./pages/MaquetteExemple";
 import SiteVitrineArtisanChambery from "./pages/seo/SiteVitrineArtisanChambery";
@@ -75,7 +74,6 @@ const AppInner = () => {
         {/* Routes articles */}
         <Route path="/articles" element={<ArticlesHub />} /> {/* ✅ Hub des 26 articles */}
         <Route path="/articles/:slug" element={<ArticleDetail />} />
-        <Route path="/guide-complet-roi-automatisation-artisans" element={<ArticleViral />} />
         <Route path="/merci" element={<Merci />} />
 
         {/* Maquette de démo prospect — cf. docs/PROMPT-MAQUETTE-LOVABLE.md */}

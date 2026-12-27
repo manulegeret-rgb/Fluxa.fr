@@ -48,7 +48,6 @@
 - [Hébergement web et nom de domaine : ce qu'il faut savoir pour votre site](https://fluxa.fr/articles/hebergement-web-nom-de-domaine-ce-quil-faut-savoir-pour-votre-site)
 - [Comment rédiger les textes de votre site vitrine pour attirer des clients](https://fluxa.fr/articles/comment-rediger-les-textes-de-votre-site-vitrine-pour-attirer-des-clients)
 - [Maintenance de site internet : pourquoi c'est indispensable](https://fluxa.fr/articles/maintenance-site-internet-pourquoi-cest-indispensable)
-- [Guide complet ROI automatisation artisans](https://fluxa.fr/guide-complet-roi-automatisation-artisans)
 
 ## Blocked
 

@@ -50,7 +50,6 @@ const STATIC_ROUTES = [
   "/politique-confidentialite",
   "/cgv",
   "/merci",
-  "/guide-complet-roi-automatisation-artisans",
   "/creation-site-vitrine-artisan-chambery",
   "/creation-site-vitrine-plombier",
   "/creation-site-vitrine-electricien",

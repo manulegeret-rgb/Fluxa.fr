@@ -74,7 +74,7 @@ export default function ArticlesHub() {
           </h1>
           <p className={`${T.p} max-w-3xl`}>
             Découvrez nos guides concrets pour développer votre présence en ligne, améliorer votre visibilité sur Google et attirer plus de clients.
-            Articles rédigés par des experts pour artisans, TPE et indépendants.
+            Des articles simples, pour artisans, TPE et indépendants.
           </p>
         </header>
 

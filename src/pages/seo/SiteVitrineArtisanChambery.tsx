@@ -60,7 +60,7 @@ export default function SiteVitrineArtisanChambery() {
         <div className="shell split">
           <h2 className="text-3xl font-bold mb-4">Pourquoi un artisan a besoin d'un site internet en 2026 ?</h2>
           <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-            En Savoie comme partout en France, <strong className="text-foreground">85% des clients cherchent un artisan sur Google</strong> avant de décrocher leur téléphone. Si vous n'apparaissez pas en ligne, vous n'existez pas pour eux — peu importe votre réputation locale ou vos années d'expérience.
+            En Savoie comme partout en France, <strong className="text-foreground">la plupart des clients cherchent un artisan sur Google</strong> avant de décrocher leur téléphone. Si vous n'apparaissez pas en ligne, vous n'existez pas pour eux — peu importe votre réputation locale ou vos années d'expérience.
           </p>
           <p className="text-muted-foreground mb-8 leading-relaxed">
             Un site internet professionnel vous permet d'être trouvé sur Google lorsqu'un habitant de Chambéry, Cognin, Aix-les-Bains ou Albertville cherche votre métier. Il présente vos services, votre zone d'intervention, vos coordonnées, et donne envie au visiteur de vous appeler plutôt que votre concurrent.
@@ -129,7 +129,7 @@ export default function SiteVitrineArtisanChambery() {
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Shield className="w-4 h-4 text-emerald-800" />
-            Satisfaction garantie · Propriété totale du code · Support inclus
+            Propriété totale du code · Support inclus
           </div>
         </div>
       </section>
