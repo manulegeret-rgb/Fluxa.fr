@@ -4,6 +4,7 @@ export const NAV = [
   { href: "#methode", label: "Méthode" },
   { href: "#pricing", label: "Tarifs" },
   { href: "#pourquoi", label: "Pourquoi nous ?" },
+  { href: "#realisations", label: "Réalisations" },
   { href: "#avis", label: "Avis" },
   { href: "#blog", label: "Blog" },
   { href: "#faq", label: "FAQ" },

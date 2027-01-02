@@ -39,7 +39,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-[var(--line)] pt-6 text-xs text-[var(--soft)]">
-          <p>© 2026 Fluxa. Tous droits réservés.</p>
+          <p>© 2027 Fluxa. Tous droits réservés.</p>
           <p className="flex gap-5"><a href="/cgv">CGV</a><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Confidentialité</a></p>
         </div>
       </div>

@@ -3,7 +3,7 @@ import SEOHead from "@/components/SEOHead";
 import emailjs from "@emailjs/browser";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Check, Plus, Star } from "lucide-react";
+import { ArrowUpRight, Check, Plus, Star } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ARTICLES } from "@/data/articles";
 import { REVIEWS, REVIEW_AVG, REVIEW_COUNT } from "@/data/reviews";
@@ -13,6 +13,8 @@ import plombier from "@/assets/exemples/plombier.webp";
 import menuisier from "@/assets/exemples/menuisier.webp";
 import electricien from "@/assets/exemples/electricien.webp";
 import architecte from "@/assets/exemples/architecte.webp";
+import hfpMotorsport from "@/assets/realisations/hfp-motorsport.webp";
+import posturePulse from "@/assets/realisations/posturepulse.webp";
 
 // Articles mis en avant sur la home (fort intérêt SEO / questions clients fréquentes).
 // Maillage interne : la home (page la plus autoritaire) transmet du jus au blog.
@@ -51,6 +53,28 @@ const EXEMPLES = [
   { src: architecte, alt: "Exemple de site pour une architecte d'intérieur" },
   { src: electricien, alt: "Exemple de site pour un électricien" },
   { src: paysagiste, alt: "Exemple de site pour un paysagiste" },
+];
+
+// Sites réels, en ligne. Un projet maison doit rester présenté comme tel (pas comme un client).
+const REALISATIONS = [
+  {
+    src: hfpMotorsport,
+    alt: "Page d'accueil du site HFP Motorsport",
+    url: "https://hfp-motorsport.fr/",
+    badge: "Site vitrine · Cliente",
+    title: "HFP Motorsport",
+    text: "Le site de Hanaë, mécanicienne et tyrewoman en sport mécanique : services, galerie photos, interviews et contact direct.",
+    quote: "À l'écoute des demandes, réalisation rapide et efficace",
+    author: "Hanaë, avis Google",
+  },
+  {
+    src: posturePulse,
+    alt: "Page d'accueil de la boutique en ligne PosturePulse",
+    url: "https://posturepulse.fr/",
+    badge: "Boutique en ligne · Projet maison",
+    title: "PosturePulse",
+    text: "Notre propre marque, conçue et développée par Fluxa : boutique complète, panier, paiement par carte et PayPal, offres groupées.",
+  },
 ];
 
 const STEPS = [
@@ -251,6 +275,36 @@ const Index = () => {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        {/* RÉALISATIONS */}
+        <section id="realisations" className="nuit py-20 sm:py-28">
+          <div className="shell">
+            <h2 className={H2}>Nos réalisations</h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--soft)]">De vrais sites, en ligne. Allez les visiter.</p>
+            <ul className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+              {REALISATIONS.map((r) => (
+                <li key={r.url} className="flex flex-col overflow-hidden rounded-3xl bg-[var(--surface)]">
+                  <img src={r.src} alt={r.alt} width={1280} height={800} loading="lazy" className="h-auto w-full" />
+                  <div className="flex flex-1 flex-col items-start p-7 sm:p-9">
+                    <p className="text-sm font-semibold text-[var(--accent)]">{r.badge}</p>
+                    <h3 className="display mt-3 text-3xl">{r.title}</h3>
+                    <p className="mt-4 text-lg leading-relaxed text-[var(--soft)]">{r.text}</p>
+                    {r.quote && (
+                      <a href="#avis" className="mt-6 block">
+                        <Stars />
+                        <span className="mt-2 block text-lg leading-relaxed">«&nbsp;{r.quote}&nbsp;»</span>
+                        <span className="mt-1 block text-sm text-[var(--soft)]">{r.author}</span>
+                      </a>
+                    )}
+                    <div className="mt-auto w-full pt-8">
+                      <a href={r.url} target="_blank" rel="noopener" aria-label={`Voir le site ${r.title} (nouvel onglet)`} className="btn btn-solid w-full sm:w-auto">Voir le site <ArrowUpRight size={17} aria-hidden="true" /></a>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

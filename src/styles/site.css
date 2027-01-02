@@ -48,6 +48,8 @@
 .site .site-header > div { pointer-events: auto; height: 5rem; width: calc(100% - 2rem); max-width: 77rem; padding-inline: 1.25rem 0.9rem; border-radius: 1rem; background: #fff; box-shadow: 0 1px 2px rgb(14 26 51 / 8%), 0 12px 32px -16px rgb(14 26 51 / 28%); }
 .site .site-header .btn { min-height: 3rem; }
 .site .site-header button { border: 0; }
+.site .site-header nav a { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) { .site .site-header nav { gap: 1rem; } .site .site-header nav a { font-size: 0.95rem; } }
 
 /* Éventail d'exemples : s'ouvre une fois au chargement */
 .site .eventail { display: flex; justify-content: center; padding-top: 2rem; margin-bottom: -1.5rem; }
